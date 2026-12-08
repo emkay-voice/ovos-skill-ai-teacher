@@ -98,7 +98,7 @@ further. The teacher turns on recording and asks the child to ask something.
 While Emkay answers, it records the chosen skill's own code, line by line (and
 nothing else). Then the teacher tells what happened: *The date time skill
 answered. Its code started in handle_query_time … it took 66 steps through 4 of
-its functions … it answered you in line 212.* After that, the x-ray opens
+its functions … it answered you in line 745.* After that, the x-ray opens
 **Follow the code**. There the child steps through the recording and watches
 the variables change.
 
@@ -131,6 +131,10 @@ step by step (`emkay.xray.*`, [docs/xray.md](https://github.com/emkay-voice/emka
 4. Then the lesson.
 
 On any other OpenVoiceOS the lesson starts at once.
+
+## For teachers and parents
+
+[A guide for teachers and parents](docs/guide/README.md) ([PDF](docs/guide/emkay-ai-teacher-guide.pdf)): how a lesson goes, the x-ray and the live demos on a big screen, a lesson plan per level with discussion questions, every topic with its questions, answers and explanations, the curriculum map and a worksheet per level. Most of it is generated from the teacher itself (`tools/make_guide.py`).
 
 ## Settings
 
