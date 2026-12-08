@@ -61,43 +61,6 @@ it on the question.
 
 Each question is followed by *why*, which is the actual lesson.
 
-## Level 3 (age 13–16)
-
-| Track | Topics |
-|---|---|
-| **How AI works** | **which sentence means the same?** – embeddings: A, B or C, where the right one shares the meaning, not the words. Under the hood (spectrograms, Padatious as a small neural network, overfitting, phonemes, bigger isn't always better), language models (tokens, probabilities, hallucinations, temperature, the context window, constrained output) |
-| **Privacy and life online** | tracking and profiles, feeds and filter bubbles, private browsing, local-only as a trade-off, your rights under the GDPR (access, erasure, consent, age limits, terms) |
-| **Information and knowledge** | misinformation and deepfakes – cloned voices, AI-written news, bots, reverse image search, lateral reading, sources a language model made up |
-
-On Emkay, "which sentence means the same?" is measured live: after the answer
-the teacher asks Emkay's own m2v how alike it finds the three
-(`emkay.xray.meaning`) – *I just measured it with my own m2v: A is 84 percent
-alike …* – and when the model picks another one than the meaning says, the
-teacher says that too: embeddings are good, but not perfect.
-
-## Level 4 (adults and developers)
-
-| Track | Topics |
-|---|---|
-| **How AI works** | **which step tries first?** – the facit is the assistant's own pipeline (`mycroft.conf`, intents → pipeline), so it is right on every OpenVoiceOS. OVOS' architecture (the messagebus, plugins, sessions, converse, matching without running), Emkay in the browser (Pyodide, ONNX Runtime, quantisation, WebGPU, the browser's cache), how you know it works (golden utterances, word error rate, every language, children's voices, the weak device) |
-| **Privacy and life online** | privacy by design (data minimisation, local first, showing what leaves, off by default – and what it costs), threat models at home (default passwords, a network of their own, the router, location history), keeping the family safe (talking over watching, scam calls, a family code word against cloned voices, no shame) |
-| **Information and knowledge** | fact-checking in practice (reverse image search, web archives, the first source, metadata as a clue, not proof), talking with family about what they share (ask where it comes from, check together, the feeling behind it) |
-
-The grade ladder of ovos-teacher-core ends at grade 10, so level 4 is in
-grade 10 until it has a step for adults
-([ovos-teacher-core#22](https://github.com/emkay-voice/ovos-teacher-core/issues/22)).
-
-### Follow the code
-
-From age 13, on an Emkay with x-ray depth 3, the live demo goes one step
-further. The teacher turns on recording and asks the child to ask something.
-While Emkay answers, it records the chosen skill's own code, line by line (and
-nothing else). Then the teacher tells what happened: *The date time skill
-answered. Its code started in handle_query_time … it took 66 steps through 4 of
-its functions … it answered you in line 212.* After that, the x-ray opens
-**Follow the code**. There the child steps through the recording and watches
-the variables change.
-
 ### Guess what Emkay does
 
 "Does Emkay understand this: *wat tim is it*?" The child guesses – and the
@@ -113,6 +76,43 @@ answer, the expected answer is used.
 On Emkay, "show me how you understood that" and **Show the code** in the x-ray
 show the code that answered a sentence – the practical goal at the end of level
 2.
+
+## Level 3 (age 13–16)
+
+| Track | Topics |
+|---|---|
+| **How AI works** | **which sentence means the same?** – embeddings: A, B or C, where the right one shares the meaning, not the words. Under the hood (spectrograms, Padatious as a small neural network, overfitting, phonemes, bigger isn't always better), language models (tokens, probabilities, hallucinations, temperature, the context window, constrained output) |
+| **Privacy and life online** | tracking and profiles, feeds and filter bubbles, private browsing, local-only as a trade-off, your rights under the GDPR (access, erasure, consent, age limits, terms) |
+| **Information and knowledge** | misinformation and deepfakes – cloned voices, AI-written news, bots, reverse image search, lateral reading, sources a language model made up |
+
+On Emkay, "which sentence means the same?" is measured live: after the answer
+the teacher asks Emkay's own m2v how alike it finds the three
+(`emkay.xray.meaning`) – *I just measured it with my own m2v: A is 84 percent
+alike …* – and when the model picks another one than the meaning says, the
+teacher says that too: embeddings are good, but not perfect.
+
+### Follow the code
+
+From age 13, on an Emkay with x-ray depth 3, the live demo goes one step
+further. The teacher turns on recording and asks the child to ask something.
+While Emkay answers, it records the chosen skill's own code, line by line (and
+nothing else). Then the teacher tells what happened: *The date time skill
+answered. Its code started in handle_query_time … it took 66 steps through 4 of
+its functions … it answered you in line 212.* After that, the x-ray opens
+**Follow the code**. There the child steps through the recording and watches
+the variables change.
+
+## Level 4 (adults and developers)
+
+| Track | Topics |
+|---|---|
+| **How AI works** | **which step tries first?** – the facit is the assistant's own pipeline (`mycroft.conf`, intents → pipeline), so it is right on every OpenVoiceOS. OVOS' architecture (the messagebus, plugins, sessions, converse, matching without running), Emkay in the browser (Pyodide, ONNX Runtime, quantisation, WebGPU, the browser's cache), how you know it works (golden utterances, word error rate, every language, children's voices, the weak device) |
+| **Privacy and life online** | privacy by design (data minimisation, local first, showing what leaves, off by default – and what it costs), threat models at home (default passwords, a network of their own, the router, location history), keeping the family safe (talking over watching, scam calls, a family code word against cloned voices, no shame) |
+| **Information and knowledge** | fact-checking in practice (reverse image search, web archives, the first source, metadata as a clue, not proof), talking with family about what they share (ask where it comes from, check together, the feeling behind it) |
+
+The grade ladder of ovos-teacher-core ends at grade 10, so level 4 is in
+grade 10 until it has a step for adults
+([ovos-teacher-core#22](https://github.com/emkay-voice/ovos-teacher-core/issues/22)).
 
 ## The live demo
 
