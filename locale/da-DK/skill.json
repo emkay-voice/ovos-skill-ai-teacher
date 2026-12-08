@@ -8,6 +8,11 @@
  "name": "AI-lærer",
  "description": "En tålmodig lærer i kunstig intelligens, privatliv og kildekritik, med assistenten selv som lærebog: se live, hvordan den hører dig og gætter, hvad der er privat på nettet, og om noget er sandt.",
  "examples": [
+  "Lær mig om kunstig intelligens.",
+  "Kan du lære mig sprogmodeller?",
+  "Forklar mig gode adgangskoder.",
+  "Skoletid!",
+  "Hvad skal vi lære i dag?",
   "Hvordan hører Emkay mig?",
   "Hvad er privat?",
   "Er alt på nettet sandt?",

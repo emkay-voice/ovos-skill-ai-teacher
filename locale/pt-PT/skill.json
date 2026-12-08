@@ -8,6 +8,11 @@
  "name": "Professor de IA",
  "description": "Um professor paciente de inteligência artificial, privacidade e espírito crítico em relação às fontes, com o próprio assistente como manual: vê ao vivo como ele te ouve e adivinha, o que é privado na internet e se uma coisa é verdade.",
  "examples": [
+  "Ensina-me sobre inteligência artificial.",
+  "Podes ensinar-me modelos de linguagem?",
+  "Explica-me boas palavras-passe outra vez.",
+  "É hora da escola!",
+  "O que vamos aprender hoje?",
   "Como é que o Emkay me ouve?",
   "O que é privado?",
   "É tudo verdade na internet?",

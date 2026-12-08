@@ -8,6 +8,11 @@
  "name": "AI-lärare",
  "description": "En tålmodig lärare i artificiell intelligens, integritet och källkritik, med assistenten själv som lärobok: se live hur den hör dig och gissar, vad som är privat på nätet och om något är sant.",
  "examples": [
+  "Lär mig om artificiell intelligens.",
+  "Kan du lära mig språkmodeller?",
+  "Förklara bra lösenord en gång till.",
+  "Skoldags!",
+  "Vad ska vi lära oss idag?",
   "Hur hör Emkay mig?",
   "Vad är privat?",
   "Är allt på nätet sant?",

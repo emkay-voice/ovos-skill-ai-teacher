@@ -8,6 +8,11 @@
  "name": "KI-Lehrer",
  "description": "Ein geduldiger Lehrer für künstliche Intelligenz, Privatsphäre und das Prüfen von Quellen, mit dem Assistenten selbst als Lehrbuch: sieh live, wie er dich hört und rät, was im Internet privat ist und ob etwas wahr ist.",
  "examples": [
+  "Bring mir künstliche Intelligenz bei.",
+  "Kannst du mir Sprachmodelle beibringen?",
+  "Erklär mir gute Passwörter noch mal.",
+  "Es ist Schulzeit!",
+  "Was lernen wir heute?",
   "Wie hört Emkay mich?",
   "Was ist privat?",
   "Ist alles im Internet wahr?",
