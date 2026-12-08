@@ -93,3 +93,42 @@ def predicted(intent: Optional[dict]) -> dict:
     conf = next((intent[k] for k in ("conf", "confidence") if isinstance(intent.get(k), (int, float))), None)
     return {"understood": True, "stage": stage_key(intent.get("intent_service")),
             "skill": skill_words(intent.get("skill_id")), "pct": pct(conf)}
+
+
+# ---- following the code (level 3, the x-ray's depth 3) -----------------------
+
+def _short(fn: str) -> str:
+    """"TimeSkill.handle_query_time" -> "handle_query_time"."""
+    return (fn or "").split(".")[-1]
+
+
+def trace_comment(trace: Optional[dict]) -> List[Tuple[str, dict]]:
+    """What the teacher says about a recording of the skill's own code
+    (emkay.xray.trace, emkay-voice/emkay docs/xray.md): where it started, how
+    many steps and functions, where it answered, a value it worked out."""
+    steps = (trace or {}).get("steps") or []
+    if not steps:
+        return [("code_nothing", {})]
+    files = trace.get("files") or {}
+    first = next((s for s in steps if s.get("ev") == "call"), steps[0])
+    out = [("code_started", {"skill": skill_words(trace.get("skill")), "fn": _short(first.get("fn"))})]
+    funcs = []
+    for s in steps:
+        if s.get("ev") == "call" and _short(s.get("fn")) not in funcs:
+            funcs.append(_short(s.get("fn")))
+    out.append(("code_steps", {"n": len(steps) + (trace.get("more") or 0), "count": len(funcs)}))
+    worked = next((s for s in steps if s.get("ev") == "return" and s.get("depth", 1) > 1
+                   and s.get("value") not in (None, "None", "", "''")), None)
+    if worked:
+        out.append(("code_returned", {"fn": _short(worked.get("fn")), "value": worked.get("value")}))
+    for s in steps:
+        if s.get("ev") != "line":
+            continue
+        lines = (files.get(s.get("file")) or {}).get("lines") or []
+        text = lines[s["line"] - 1] if 0 < s.get("line", 0) <= len(lines) else ""
+        if "speak" in text or "play" in text:
+            out.append(("code_answer_line", {"fn": _short(s.get("fn")), "line": s["line"]}))
+            break
+    if trace.get("more"):
+        out.append(("code_more", {"n": trace["more"]}))
+    return out

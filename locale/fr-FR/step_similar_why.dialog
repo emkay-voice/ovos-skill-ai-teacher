@@ -1,0 +1,1 @@
+Un embedding range les phrases selon ce qu'elles veulent dire, pas selon les mots qu'elles partagent. Celles qui partagent seulement des mots se retrouvent plus loin – c'est comme ça que m2v, dans Emkay, comprend des phrases qu'il n'a jamais entendues.

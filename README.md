@@ -59,9 +59,28 @@ it on the question.
 | **Privacy and life online** | **would you click?** – a message, a link, an app that wants something: yes or no, and why. Good passwords, your digital footprint, free apps, what an app wants access to |
 | **Information and knowledge** | **ad, opinion or news?**, find who said it first, compare with independent sources, screenshots and old stories, who gains from you believing it, checking Emkay's own answer from Wikipedia |
 
-Each question is followed by *why*, which is the actual lesson. Levels 3 and 4
-(embeddings, the language model's own next-word guesses, data collection,
-deepfakes …) are in the plan.
+Each question is followed by *why*, which is the actual lesson.
+
+## Level 3 (age 13–16)
+
+| Track | Topics |
+|---|---|
+| **How AI works** | **which sentence means the same?** – embeddings: A, B or C, where the right one shares the meaning, not the words. Under the hood (spectrograms, Padatious as a small neural network, overfitting, phonemes, bigger isn't always better), language models (tokens, probabilities, hallucinations, temperature, the context window, constrained output) |
+| **Privacy and life online** | tracking and profiles, feeds and filter bubbles, private browsing, local-only as a trade-off, your rights under the GDPR (access, erasure, consent, age limits, terms) |
+| **Information and knowledge** | misinformation and deepfakes – cloned voices, AI-written news, bots, reverse image search, lateral reading, sources a language model made up |
+
+Level 4 is in the plan.
+
+### Follow the code
+
+From age 13, on an Emkay with x-ray depth 3, the live demo goes one step
+further. The teacher turns on recording and asks the child to ask something.
+While Emkay answers, it records the chosen skill's own code, line by line (and
+nothing else). Then the teacher tells what happened: *The date time skill
+answered. Its code started in handle_query_time … it took 66 steps through 4 of
+its functions … it answered you in line 212.* After that, the x-ray opens
+**Follow the code**. There the child steps through the recording and watches
+the variables change.
 
 ### Guess what Emkay does
 

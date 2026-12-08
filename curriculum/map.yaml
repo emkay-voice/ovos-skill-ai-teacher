@@ -1,5 +1,5 @@
-# Our own reading of what the youngest school years (6–9, level 1) and the
-# middle years (10–13, level 2) can learn about how
+# Our own reading of what the youngest school years (6–9, level 1), the
+# middle years (10–13, level 2) and the oldest (13–16, level 3) can learn about how
 # an assistant like Emkay works, about privacy online and about checking where
 # something comes from – after "teknologiforståelse" in the Danish curricula
 # from 2027/28 and the online-safety advice of public bodies. Level 1 of the
@@ -55,3 +55,22 @@ g4:
 - goal: checking_more
   practise: [source_kind/more, checking/more]
 - {goal: see_the_code, kind: practical, activity: activity_code}
+g8:
+- {goal: follow_the_code, kind: practical, activity: activity_follow_code}
+- goal: meaning_as_numbers
+  practise: [similar/basic, under_the_hood/basic]
+- goal: language_models
+  practise: [language_models/basic]
+- goal: who_follows_you
+  practise: [profiling/basic]
+- goal: your_rights
+  practise: [rights/basic]
+- goal: false_stories
+  practise: [misinformation/basic]
+g9:
+- goal: under_the_hood_more
+  practise: [similar/more, under_the_hood/more, language_models/more]
+- goal: privacy_more
+  practise: [profiling/more, rights/more]
+- goal: misinformation_more
+  practise: [misinformation/more]

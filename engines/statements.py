@@ -145,3 +145,86 @@ class Checking(YesNoEngine):
         "one_site": (NO, False),          # true because the website looks professional
         "angry": (YES, False),            # what makes you angry is shared more and checked less
     }
+
+
+# ---- level 3 (ages 13–16) ---------------------------------------------------
+
+class UnderTheHood(YesNoEngine):
+    """Embeddings, a small neural network, speech in and out, model size – and
+    following the code."""
+    id = "under_the_hood"
+    grade_from, grade_to = "g7", "g10"
+    BANK = {
+        "emb_points": (YES, True),       # a sentence becomes numbers; the same meaning lands close
+        "emb_words": (NO, True),         # two sentences must share words to land close
+        "padatious_net": (YES, True),    # padatious is a small neural network taught by examples
+        "spectrogram": (YES, True),      # speech recognition first turns sound into a picture of frequencies
+        "code_follow": (YES, True),      # you can follow a skill's code line by line while it answers
+        "overfit": (YES, False),         # learnt by heart from too few examples: fails a little different sentence
+        "phonemes": (YES, False),        # a voice turns text into speech sounds before it makes sound
+        "bigger_better": (NO, False),    # a bigger model is always better on a small device
+    }
+
+
+class LanguageModels(YesNoEngine):
+    """Tokens, probabilities, temperature, the context window – and making things up."""
+    id = "language_models"
+    grade_from, grade_to = "g7", "g10"
+    BANK = {
+        "tokens": (YES, True),           # it reads text in tokens, often bits of words
+        "probabilities": (YES, True),    # every possible next token gets a probability
+        "hallucinate": (YES, True),      # it can make up a source that doesn't exist, and sound sure
+        "sure_true": (NO, True),         # an answer that sounds very sure is always true
+        "knows_today": (NO, True),       # it always knows what happened today
+        "temperature": (YES, False),     # temperature makes it more surprising or more predictable
+        "context": (NO, False),          # it remembers everything you ever wrote to it
+        "constrained": (YES, False),     # it can be forced to answer only in a certain format
+    }
+
+
+class Profiling(YesNoEngine):
+    """Tracking, feeds and filter bubbles, and staying safe."""
+    id = "profiling"
+    grade_from, grade_to = "g7", "g10"
+    BANK = {
+        "tracking": (YES, True),         # companies can follow you across many websites
+        "feed_choice": (YES, True),      # an algorithm chooses much of what you see in a feed
+        "filter_bubble": (YES, True),    # you can end up seeing mostly what you already agree with
+        "profile_ads": (YES, True),      # what you like and watch builds a profile for ads
+        "incognito": (NO, True),         # private browsing makes you invisible on the internet
+        "local_only_free": (NO, False),  # "only local" has no drawbacks
+        "public_wifi": (YES, False),     # be careful on open public wi-fi
+        "updates": (YES, False),         # updates often close security holes
+    }
+
+
+class Rights(YesNoEngine):
+    """Your rights over your data (GDPR in broad strokes), and other people's pictures."""
+    id = "rights"
+    grade_from, grade_to = "g7", "g10"
+    BANK = {
+        "access": (YES, True),           # you may ask a company which data it has about you
+        "forgotten": (YES, True),        # you can sometimes have data about you deleted
+        "consent": (YES, True),          # a company needs your consent or another good reason
+        "share_others": (NO, True),      # share an embarrassing video of someone without asking
+        "under_age": (YES, False),       # under a certain age, some apps need a parent's consent
+        "terms_read": (NO, False),       # "I agree" without reading is always harmless
+        "delete_everywhere": (NO, False),  # deleting your account removes everything everywhere
+    }
+
+
+class Misinformation(YesNoEngine):
+    """How false stories spread, deepfakes and AI-made text, and how to check."""
+    id = "misinformation"
+    grade_from, grade_to = "g7", "g10"
+    BANK = {
+        "spreads_fast": (YES, True),     # false news often spreads faster than true news
+        "emotion": (YES, True),          # posts are sometimes made to make you angry or scared on purpose
+        "deepfake_voice": (YES, True),   # a computer can copy a voice from a short recording
+        "deepfake_tell": (NO, True),     # you can always see that a video is a deepfake
+        "ai_text": (YES, True),          # a language model can write a made-up article that sounds real
+        "bots": (YES, False),            # many accounts sharing the same thing can be bots
+        "reverse_search": (YES, False),  # search with a picture to find where it first appeared
+        "lateral": (YES, False),         # leave the site and see what others say about the source
+        "hallucinated_source": (NO, False),  # a source is real because an AI gave you its title
+    }

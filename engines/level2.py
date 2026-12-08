@@ -151,3 +151,38 @@ class SourceKind(Engine):
         return Problem(question="source_kind", data={"post": sid}, answer=kind, kind=CHOICE,
                        choices=[AD, OPINION, NEWS], display="?", steps=[Step(f"why_kind_{kind}")],
                        hints=[Step("hint_source_kind")])
+
+
+# ---- level 3 ------------------------------------------------------------------
+
+#: sentence id -> (the one that means the same, the two that only share words, in the basic set)
+SIMILAR = {
+    "lights": ("lights_same", ("lights_opposite", "lights_bright"), True),
+    "rain": ("rain_same", ("rain_yesterday", "rain_birthday"), True),
+    "time": ("time_same", ("time_what", "time_go"), True),
+    "music": ("music_same", ("music_football", "music_loud"), False),
+    "hungry": ("hungry_same", ("hungry_angry", "hungry_dog"), False),
+    "dice": ("dice_same", ("dice_red", "dice_carpet"), False),
+}
+LETTERS = ["a", "b", "c"]
+
+
+class Similar(Engine):
+    """Which sentence means nearly the same? Embeddings put sentences by
+    meaning, not by shared words – the way m2v in Emkay understands."""
+    id = "similar"
+    voice_fit = VOICE
+    grade_from, grade_to = "g7", "g10"
+    params = list(_SETS)
+    levels = []
+
+    def make(self, params, rng):
+        sid = rng.choice(sorted(k for k, v in SIMILAR.items() if v[2] or params["set"] == "more"))
+        same, others, _ = SIMILAR[sid]
+        options = [same, *others]
+        rng.shuffle(options)
+        right = LETTERS[options.index(same)]
+        data = {"target": sid, **dict(zip(LETTERS, options))}
+        return Problem(question="similar", data=data, answer=right, kind=CHOICE, choices=list(LETTERS),
+                       display="?", steps=[Step("similar_is", {"same": same}), Step("similar_why")],
+                       hints=[Step("hint_similar")])

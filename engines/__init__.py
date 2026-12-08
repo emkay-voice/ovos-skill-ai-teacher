@@ -7,20 +7,26 @@ Track "privacy and life online": share_online, secrets, strangers; level 2
 click ("would you click?"), passwords, footprint.
 Track "information and knowledge" (checking sources): sources; level 2
 source_kind (ad, opinion or news), checking.
+
+Level 3: similar (embeddings), under_the_hood, language_models; profiling,
+rights; misinformation – and, on Emkay, following a skill's code live.
 """
-from .level2 import Click, NextWord, Predict, SourceKind
+from .level2 import Click, NextWord, Predict, Similar, SourceKind
 from .privacy import Secrets, ShareOnline
-from .statements import Checking, Footprint, Guessing, Learning, Listening, Passwords, Sources, Strangers
+from .statements import (Checking, Footprint, Guessing, LanguageModels, Learning, Listening, Misinformation,
+                         Passwords, Profiling, Rights, Sources, Strangers, UnderTheHood)
 from .steps import Steps
 
 #: the tracks: their engines in the order they are taught (level 1, then level 2)
 TRACKS = {
-    "ai": ["steps", "listening", "guessing", "predict", "learning", "next_word"],
-    "privacy": ["share_online", "secrets", "strangers", "click", "passwords", "footprint"],
-    "sources": ["sources", "source_kind", "checking"],
+    "ai": ["steps", "listening", "guessing", "predict", "learning", "next_word",
+           "similar", "under_the_hood", "language_models"],
+    "privacy": ["share_online", "secrets", "strangers", "click", "passwords", "footprint", "profiling", "rights"],
+    "sources": ["sources", "source_kind", "checking", "misinformation"],
 }
 
 
 def all_engines():
     return [Steps(), Listening(), Guessing(), ShareOnline(), Secrets(), Strangers(), Sources(),
-            Predict(), Learning(), NextWord(), Click(), Passwords(), Footprint(), SourceKind(), Checking()]
+            Predict(), Learning(), NextWord(), Click(), Passwords(), Footprint(), SourceKind(), Checking(),
+            Similar(), UnderTheHood(), LanguageModels(), Profiling(), Rights(), Misinformation()]

@@ -254,3 +254,98 @@ def test_the_track_goes_on_to_level_two(skill):
     learner = skill.progress.learner()
     # a 4th grader is past level 1: the track starts at level 2
     assert skill.track_engine(learner, "privacy") in ("click", "passwords", "footprint")
+
+
+# ---- level 3 --------------------------------------------------------------
+
+TRACE = {"id": "u7", "skill": "ovos-skill-date-time.openvoiceos", "more": 0,
+         "steps": [{"ev": "call", "file": "__init__.py", "line": 741, "fn": "TimeSkill.handle_query_time", "depth": 1},
+                   {"ev": "line", "file": "__init__.py", "line": 743, "fn": "TimeSkill.handle_query_time", "depth": 1},
+                   {"ev": "call", "file": "__init__.py", "line": 224, "fn": "TimeSkill._resolve_location", "depth": 2},
+                   {"ev": "return", "file": "__init__.py", "line": 225, "fn": "TimeSkill._resolve_location", "depth": 2,
+                    "value": "'Copenhagen'"},
+                   {"ev": "line", "file": "__init__.py", "line": 745, "fn": "TimeSkill.handle_query_time", "depth": 1}],
+         "files": {"__init__.py": {"start": 1, "lines": [""] * 744 + ['        self.speak_time("time_current")']}}}
+
+
+def xray3(skill, trace=TRACE):
+    """An Emkay with the x-ray's depth 3: ping, record and trace are answered."""
+    recorded = []
+
+    def pong(m):
+        m = Message.deserialize(m) if isinstance(m, str) else m
+        skill.bus.emit(m.response({"available": True, "depth": 3}))
+
+    def record(m):
+        m = Message.deserialize(m) if isinstance(m, str) else m
+        recorded.append(m.data.get("on"))
+
+    def give(m):
+        m = Message.deserialize(m) if isinstance(m, str) else m
+        skill.bus.emit(m.response(trace))
+    skill.bus.on("emkay.xray.ping", pong)
+    skill.bus.on("emkay.xray.record", record)
+    skill.bus.on("emkay.xray.trace", give)
+    return recorded
+
+
+def test_the_trace_in_words():
+    from ovos_skill_ai_teacher import demo
+    said = dict(demo.trace_comment(TRACE))
+    assert said["code_started"] == {"skill": "date time", "fn": "handle_query_time"}
+    assert said["code_steps"] == {"n": 5, "count": 2}
+    assert said["code_returned"] == {"fn": "_resolve_location", "value": "'Copenhagen'"}
+    assert said["code_answer_line"] == {"fn": "handle_query_time", "line": 745}
+    assert demo.trace_comment({"steps": []}) == [("code_nothing", {})]
+
+
+def test_the_older_ones_follow_the_code(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    recorded = xray3(skill)
+    skill.progress.add("ada", "g8")
+    skill.answers = ["I don't know"] * 14
+    skill.handle_track(Message("x", {}), "ai")
+    assert skill._demo["mode"] == "code" and recorded == [True]
+    assert "follow my own code" in text(skill)
+    turn = {"id": "u7", "t0": skill._demo["since"] + 1, "final": True, "recorded": True,
+            "heard": {"text": "what time is it"},
+            "winner": {"skill_id": "ovos-skill-date-time.openvoiceos", "plugin": "ovos-padatious-pipeline-plugin"}}
+    skill.handle_xray_turn(Message("emkay.xray.turn", turn))
+    t = text(skill)
+    assert "Its code started in the function handle_query_time" in t
+    assert "It answered you in line 745" in t and "_resolve_location worked out 'Copenhagen'" in t
+    assert recorded == [True, False]                       # recording off again
+    assert ("emkay.xray.show", {"id": "u7", "follow": True}) in skill.sent
+    assert skill._demo is None
+
+
+def test_the_younger_ones_get_the_first_demo(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    recorded = xray3(skill)
+    skill.progress.add("sam", "g1")
+    skill.answers = ["I don't know"] * 14
+    skill.handle_track(Message("x", {}), "ai")
+    assert skill._demo["mode"] if "mode" in skill._demo else True
+    assert skill._demo.get("mode") != "code" and recorded == []
+
+
+@pytest.mark.parametrize("eid,said", [("similar", "den første"), ("under_the_hood", "ja"), ("language_models", "nej"),
+                                      ("profiling", "ja"), ("rights", "ja"), ("misinformation", "nej")])
+def test_level_three_in_danish(skill, monkeypatch, eid, said):
+    lang(monkeypatch, "da-DK")
+    skill.progress.add("ida", "g8")
+    skill.answers = [said] * 14
+    from ovos_teacher_core.lesson import Lesson
+    skill.run(Lesson(skill._teacher(), skill.progress.learner(), eid))
+    t = text(skill)
+    assert "{" not in t and skill.progress.tried(skill.progress.learner(), "ai", eid) > 0
+
+
+def test_which_one_means_the_same(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    p = skill.engines["similar"].generate("basic", 3)
+    r = skill._teacher().renderer
+    q = r.line("q_similar", p.data)
+    assert q.count(":") >= 4 and "{" not in q
+    from ovos_teacher_core.engine import Problem
+    assert skill.parse_answer("the second one", p, "en-US") == "b"

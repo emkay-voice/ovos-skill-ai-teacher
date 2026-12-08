@@ -6,6 +6,11 @@ we do one together, you practise), quick practice, the quiz, levels, reviews
 and learners. This skill brings the subject: the engines, the words, and two
 things only an assistant can do about itself:
 
+* **Following the code** (from 7th grade, on an x-ray of depth 3): the
+  teacher turns recording on (``emkay.xray.record``), the child asks
+  something, and the teacher talks about what the skill's own code did –
+  where it started, how many steps, where it answered – then opens the
+  recording in the x-ray's player (``emkay.xray.show`` with ``follow``).
 * **The live demo** ("how does Emkay hear me?"): on an assistant with an
   x-ray (Emkay, ``emkay.xray.*``) the teacher opens it, asks the child to say
   something – then something that makes no sense – and talks about what the
@@ -34,10 +39,16 @@ XRAY_PING = "emkay.xray.ping"
 XRAY_SHOW = "emkay.xray.show"
 XRAY_HIDE = "emkay.xray.hide"
 XRAY_TURN = "emkay.xray.turn"
+XRAY_RECORD = "emkay.xray.record"
+XRAY_TRACE = "emkay.xray.trace"
+#: from this grade on, "how does Emkay hear me?" follows the code (the x-ray's depth 3)
+FOLLOW_FROM = "g7"
 #: values said by name: <field> -> name_<field>_<value>.dialog
 NAMED = ("step", "item", "secret", "stage", "situation", "post")
 #: values that are whole sentences of their own: <field> -> <field>_<value>.dialog
 SENTENCES = ("sentence", "start")
+#: the sentences of "which one means the same?" (similar): <field> -> sim_<value>.dialog
+SIMILAR_FIELDS = ("target", "a", "b", "c", "same")
 #: what a choice or an answer is called: the first of these that exists
 CHOICE_NAMES = ("name_step_{}", "name_word_{}", "name_answer_{}")
 #: the stages "guess what Emkay does" leaves out when it asks the pipeline:
@@ -107,6 +118,8 @@ class AITeacherSkill(TeacherSkill):
             return words.line(f"name_{field}_{value}")
         if field in SENTENCES and isinstance(value, str) and words.has(f"{field}_{value}"):
             return words.line(f"{field}_{value}")
+        if field in SIMILAR_FIELDS and isinstance(value, str) and words.has(f"sim_{value}"):
+            return words.line(f"sim_{value}")
         if field == "answer" and isinstance(value, str):
             # yes / no / good / bad, a step or a word by its name
             return self._choice_name(words, value)
@@ -141,17 +154,35 @@ class AITeacherSkill(TeacherSkill):
         if not learner:
             return
         eid = self.track_engine(learner, track)
-        if track == "ai" and self.has_xray(message):
+        depth = self.xray_depth(message) if track == "ai" else 0
+        if depth >= 3 and self._older(learner):
+            self.start_code_demo(message, learner, eid)
+            return
+        if depth:
             self.start_demo(message, learner, eid)
             return
         self.run(Lesson(self._teacher(), learner, eid))
 
+    @staticmethod
+    def _older(learner) -> bool:
+        from ovos_teacher_core.grades import grade_index
+        try:
+            return grade_index(learner["grade"]) >= grade_index(FOLLOW_FROM)
+        except (KeyError, ValueError):
+            return False
+
     # ---- the live demo -------------------------------------------------------
-    def has_xray(self, message=None) -> bool:
-        """Does this assistant have an x-ray (Emkay)? Nobody answers on other OVOS."""
+    def xray_depth(self, message=None) -> int:
+        """How deep this assistant's x-ray goes (Emkay: 1 the steps, 2 the code,
+        3 following the code), 0 without one – nobody answers on other OVOS."""
         ping = message.forward(XRAY_PING) if message is not None else Message(XRAY_PING)
         reply = self.bus.wait_for_response(ping, XRAY_PING + ".response", timeout=1)
-        return bool(reply and reply.data.get("available"))
+        if not (reply and reply.data.get("available")):
+            return 0
+        return int(reply.data.get("depth") or 1)
+
+    def has_xray(self, message=None) -> bool:
+        return self.xray_depth(message) > 0
 
     def start_demo(self, message, learner, eid):
         """Explain the four steps, open the x-ray and ask the child to say
@@ -163,10 +194,39 @@ class AITeacherSkill(TeacherSkill):
         self.schedule_event(self._demo_timeout, DEMO_WAIT, name="ai_teacher_demo")
         self.say(self._teacher().renderer.line("demo_ask"), expect_response=True)
 
+    def start_code_demo(self, message, learner, eid):
+        """For the older ones: follow the code. Recording on (emkay.xray.record),
+        the child asks something, and the teacher talks about the skill's own
+        lines – then opens the recording in the x-ray's player."""
+        self._say("code_intro")
+        self.bus.emit(message.forward(XRAY_RECORD, {"on": True}))
+        self._demo = {"mode": "code", "round": 1, "since": time.time() * 1000, "learner": learner, "engine": eid,
+                      "seen": set()}
+        self.schedule_event(self._demo_timeout, DEMO_WAIT, name="ai_teacher_demo")
+        self.say(self._teacher().renderer.line("code_ask"), expect_response=True)
+
     def _demo_timeout(self, _message=None):
         if self._demo is not None:
+            if self._demo.get("mode") == "code":
+                self.bus.emit(Message(XRAY_RECORD, {"on": False}))
             self._demo = None
             self._say("demo_nothing")
+
+    def _code_turn(self, message, d, turn):
+        """The child's sentence was answered and recorded: what the skill's code did."""
+        self._demo = None
+        self.cancel_scheduled_event("ai_teacher_demo")
+        reply = self.bus.wait_for_response(message.forward(XRAY_TRACE, {"id": turn.get("id")}),
+                                           XRAY_TRACE + ".response", timeout=2)
+        self.bus.emit(message.forward(XRAY_RECORD, {"on": False}))
+        r = self._teacher().renderer
+        self.say(r.line("demo_heard", {"text": (turn.get("heard") or {}).get("text") or ""}))
+        for key, data in demo.trace_comment(reply.data if reply else None):
+            self.say(r.line(key, data))
+        if reply and (reply.data or {}).get("steps"):
+            self.bus.emit(message.forward(XRAY_SHOW, {"id": turn.get("id"), "follow": True}))
+            self._say("code_follow")
+        self.run(Lesson(self._teacher(), d["learner"], d["engine"]))
 
     def handle_xray_turn(self, message):
         d = self._demo
@@ -174,6 +234,9 @@ class AITeacherSkill(TeacherSkill):
         if d is None or turn.get("id") in d["seen"] or not demo.counts(turn, d["since"], self.skill_id):
             return
         d["seen"].add(turn.get("id"))
+        if d.get("mode") == "code":
+            self._code_turn(message, d, turn)
+            return
         self.cancel_scheduled_event("ai_teacher_demo")
         r = self._teacher().renderer
         for key, data in demo.comment(turn, nonsense=d["round"] == 2):
@@ -260,6 +323,8 @@ class AITeacherSkill(TeacherSkill):
 
     def stop(self):
         if self._demo is not None:
+            if self._demo.get("mode") == "code":
+                self.bus.emit(Message(XRAY_RECORD, {"on": False}))
             self._demo = None
             self.cancel_scheduled_event("ai_teacher_demo")
         return super().stop()

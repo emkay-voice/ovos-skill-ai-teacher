@@ -1,0 +1,1 @@
+Yes. A long word can be several tokens. The model works with tokens, not letters.

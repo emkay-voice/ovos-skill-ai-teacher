@@ -1,0 +1,7 @@
+# rights, easy to hard: the first questions, then all of them.
+- id: basic
+  grade: g8
+  params: {set: basic}
+- id: more
+  grade: g9
+  params: {set: more}
