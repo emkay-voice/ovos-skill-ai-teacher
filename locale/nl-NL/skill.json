@@ -1,0 +1,28 @@
+{
+ "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-ai-teacher",
+ "package_name": "ovos-skill-ai-teacher",
+ "pip_spec": "ovos-skill-ai-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "AI-leraar",
+ "description": "Een geduldige leraar in kunstmatige intelligentie, privacy en bronnenkritiek, met de assistent zelf als lesboek: zie live hoe hij je hoort en raadt, wat privé is online, en of iets waar is.",
+ "examples": [
+  "Hoe hoort Emkay mij?",
+  "Wat is privé?",
+  "Is alles op internet waar?",
+  "Luister je altijd?",
+  "Stuur je wat ik zeg naar iemand?",
+  "AI quiz"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "ai",
+  "privacy",
+  "online-safety",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-ai-teacher/main/icon.png"
+}

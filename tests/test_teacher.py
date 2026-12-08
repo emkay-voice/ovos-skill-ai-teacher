@@ -10,7 +10,7 @@ from ovos_skill_ai_teacher import about, demo
 from ovos_skill_ai_teacher.engines import TRACKS, all_engines
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGS = ["en-US", "da-DK"]
+LANGS = sorted(p.name for p in (ROOT / "locale").iterdir() if p.is_dir())
 ENGINES = all_engines()
 curriculum.load(str(ROOT / "curriculum"), ENGINES)   # the levels are in the YAML, as in the skill
 

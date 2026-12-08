@@ -81,7 +81,13 @@ answers questions asked of the assistant.
 
 ## Languages
 
-English and Danish. The texts are OpenVoiceOS resource files in `locale/`, ready for
+All 14 Emkay languages: English, Danish, German, Swedish, Norwegian, Dutch, French,
+Spanish, Italian, Portuguese (Portugal and Brazil), Catalan, Galician and Basque.
+
+English and Danish are written by hand. The other languages are machine translated
+and kept in `tools/translations/<lang>.py`; `python tools/translations.py` writes them
+into `locale/` and checks that every language has the same files and the same
+`{fields}` as English. Corrections are very welcome – either in those files or in
 [OVOS Localize](https://openvoiceos.github.io/ovos-localize/).
 
 ## Category

@@ -1,0 +1,28 @@
+{
+ "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-ai-teacher",
+ "package_name": "ovos-skill-ai-teacher",
+ "pip_spec": "ovos-skill-ai-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "KI-Lehrer",
+ "description": "Ein geduldiger Lehrer für künstliche Intelligenz, Privatsphäre und das Prüfen von Quellen, mit dem Assistenten selbst als Lehrbuch: sieh live, wie er dich hört und rät, was im Internet privat ist und ob etwas wahr ist.",
+ "examples": [
+  "Wie hört Emkay mich?",
+  "Was ist privat?",
+  "Ist alles im Internet wahr?",
+  "Hörst du immer zu?",
+  "Schickst du, was ich sage, an jemanden?",
+  "KI Quiz"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "ai",
+  "privacy",
+  "online-safety",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-ai-teacher/main/icon.png"
+}

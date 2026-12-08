@@ -1,0 +1,28 @@
+{
+ "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-ai-teacher",
+ "package_name": "ovos-skill-ai-teacher",
+ "pip_spec": "ovos-skill-ai-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Professor d'IA",
+ "description": "Un professor pacient d'intel·ligència artificial, privacitat i esperit crític amb les fonts, amb el mateix assistent com a llibre de text: mira en directe com et sent i endevina, què és privat a internet i si una cosa és veritat.",
+ "examples": [
+  "Com em sent l'Emkay?",
+  "Què és privat?",
+  "És veritat tot el que hi ha a internet?",
+  "Escoltes sempre?",
+  "Envies a algú el que dic?",
+  "Qüestionari d'IA"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "ai",
+  "privacy",
+  "online-safety",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-ai-teacher/main/icon.png"
+}

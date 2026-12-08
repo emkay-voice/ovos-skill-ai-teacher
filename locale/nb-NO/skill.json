@@ -1,0 +1,28 @@
+{
+ "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-ai-teacher",
+ "package_name": "ovos-skill-ai-teacher",
+ "pip_spec": "ovos-skill-ai-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "KI-lærer",
+ "description": "En tålmodig lærer i kunstig intelligens, personvern og kildekritikk, med assistenten selv som lærebok: se live hvordan den hører deg og gjetter, hva som er privat på nettet, og om noe er sant.",
+ "examples": [
+  "Hvordan hører Emkay meg?",
+  "Hva er privat?",
+  "Er alt på nettet sant?",
+  "Lytter du alltid?",
+  "Sender du det jeg sier til noen?",
+  "KI quiz"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "ai",
+  "privacy",
+  "online-safety",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-ai-teacher/main/icon.png"
+}
