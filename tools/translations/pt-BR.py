@@ -535,3 +535,9 @@ STATEMENTS.update({
 "misinformation_hallucinated_source": ("Uma fonte é real só porque uma IA te deu o título dela?",
     "Não. Um modelo de linguagem pode inventar títulos e links. Procure a fonte você mesmo."),
 })
+
+# ---- level 3: measured live ----
+TEXTS.update({
+"step_similar_live.dialog": 'Acabei de medir com o meu próprio m2v: A é {pa} por cento parecida, B {pb} por cento e C {pc} por cento.',
+"step_similar_live_differs.dialog": 'Desta vez o meu próprio m2v achou {answer} a mais próxima. Os embeddings são bons, mas não perfeitos – você entendeu melhor.',
+})

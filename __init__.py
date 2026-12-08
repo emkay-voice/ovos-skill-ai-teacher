@@ -41,6 +41,7 @@ XRAY_HIDE = "emkay.xray.hide"
 XRAY_TURN = "emkay.xray.turn"
 XRAY_RECORD = "emkay.xray.record"
 XRAY_TRACE = "emkay.xray.trace"
+XRAY_MEANING = "emkay.xray.meaning"
 #: from this grade on, "how does Emkay hear me?" follows the code (the x-ray's depth 3)
 FOLLOW_FROM = "g7"
 #: values said by name: <field> -> name_<field>_<value>.dialog
@@ -89,6 +90,8 @@ class AITeacherSkill(TeacherSkill):
         self._probed = {}          # (lang, sentence id) -> (time, what the pipeline would do)
         if "predict" in self.engines:
             self.engines["predict"].probe = self.probe_sentence
+        if "similar" in self.engines:
+            self.engines["similar"].measure = self.measure_meaning
         for track in TRACKS:
             self.register_intent_file(f"track_{track}.intent", lambda m, t=track: self.handle_track(m, t))
         self.add_event(XRAY_TURN, self.handle_xray_turn)
@@ -275,6 +278,32 @@ class AITeacherSkill(TeacherSkill):
             # converse, so the lesson itself "understood" it: not a facit
             return None
         out = demo.predicted(intent)
+        self._probed[key] = (time.time(), out)
+        return out
+
+    def measure_meaning(self, target, options):
+        """How alike the assistant's own embeddings find each option to the
+        target sentence, in percent (Emkay's m2v, emkay.xray.meaning). None
+        when nobody answers: then the lesson goes on without the measurement."""
+        key = (self.lang, target, tuple(options))
+        kept = self._probed.get(key)
+        if kept and time.time() - kept[0] < PREDICT_KEEP:
+            return kept[1]
+        if time.time() - self._probed.get("no_meaning", 0) < PREDICT_KEEP:
+            return None   # nobody answered a moment ago: don't make every question wait
+        words = self._words(self.lang)
+        names = [f"sim_{s}" for s in (target, *options)]
+        if not all(words.has(n) for n in names):
+            return None
+        texts = [words.line(n) for n in names]
+        reply = self.bus.wait_for_response(
+            Message(XRAY_MEANING, {"sentence": texts[0], "others": texts[1:], "lang": self.lang}),
+            XRAY_MEANING + ".response", timeout=3)
+        found = (reply.data or {}).get("others") if reply and (reply.data or {}).get("available") else None
+        if not found or len(found) != len(options):
+            self._probed["no_meaning"] = time.time()
+            return None
+        out = [max(0, round(float(o.get("score") or 0) * 100)) for o in found]
         self._probed[key] = (time.time(), out)
         return out
 

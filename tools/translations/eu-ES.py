@@ -535,3 +535,9 @@ STATEMENTS.update({
 "misinformation_hallucinated_source": ("Iturri bat benetakoa al da AA batek bere izenburua eman dizulako bakarrik?",
     "Ez. Hizkuntza eredu batek izenburuak eta estekak asma ditzake. Bilatu zeuk iturria."),
 })
+
+# ---- level 3: measured live ----
+TEXTS.update({
+"step_similar_live.dialog": 'Neure m2v propioarekin neurtu dut oraintxe: A ehuneko {pa} antzekoa da, B ehuneko {pb} eta C ehuneko {pc}.',
+"step_similar_live_differs.dialog": 'Oraingoan nire m2v-k berak hau aurkitu du hurbilen: {answer}. Embeddingak onak dira, baina ez perfektuak – zuk hobeto ulertu duzu.',
+})

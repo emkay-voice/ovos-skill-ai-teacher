@@ -349,3 +349,45 @@ def test_which_one_means_the_same(skill, monkeypatch):
     assert q.count(":") >= 4 and "{" not in q
     from ovos_teacher_core.engine import Problem
     assert skill.parse_answer("the second one", p, "en-US") == "b"
+
+
+def m2v(skill, scores):
+    """Emkay's x-ray answering emkay.xray.meaning: `scores` maps a sentence to its cosine."""
+    asked = []
+
+    def meaning(m):
+        m = Message.deserialize(m) if isinstance(m, str) else m
+        asked.append(m.data)
+        skill.bus.emit(m.response({"available": True, "others": [
+            {"sentence": o, "score": scores.get(o, 0.1)} for o in m.data["others"]]}))
+    skill.bus.on("emkay.xray.meaning", meaning)
+    return asked
+
+
+def test_emkays_own_m2v_measures_it(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    asked = m2v(skill, {"switch the kitchen lamp off": 0.84, "turn on the light in the kitchen": 0.91,
+                        "the kitchen is light and bright": 0.33})
+    eng = skill.engines["similar"]
+    seed = next(s for s in range(200) if eng.generate("basic", s).data["target"] == "lights")
+    p = eng.generate("basic", seed)
+    assert asked[-1]["sentence"] == "turn off the light in the kitchen"
+    keys = [s.key for s in p.steps]
+    assert keys[:2] == ["similar_is", "similar_live"] and keys[-1] == "similar_why"
+    r = skill._teacher().renderer
+    live = r.line("step_similar_live", p.steps[1].data)
+    assert "84 percent" in live and "{" not in live
+    # m2v found the opposite closest: the teacher says so
+    assert keys[2] == "similar_live_differs"
+    opposite = next(k for k in "abc" if p.data[k] == "lights_opposite")
+    assert p.steps[2].data == {"answer": opposite}
+    assert f"found {opposite.upper()} closest" in r.line("step_similar_live_differs", p.steps[2].data)
+    assert p.answer == next(k for k in "abc" if p.data[k] == "lights_same")   # the meaning is still the facit
+
+
+def test_without_m2v_the_lesson_goes_on(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    monkeypatch.setattr(skill.bus, "wait_for_response", lambda *a, **k: None)
+    p = skill.engines["similar"].generate("basic", 1)
+    assert [s.key for s in p.steps] == ["similar_is", "similar_why"]
+    assert skill.measure_meaning("time", ["time_same", "time_what", "time_go"]) is None

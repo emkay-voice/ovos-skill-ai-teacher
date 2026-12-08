@@ -535,3 +535,9 @@ STATEMENTS.update({
 "misinformation_hallucinated_source": ("Is een bron echt omdat een AI je de titel heeft gegeven?",
     "Nee. Een taalmodel kan titels en links verzinnen. Zoek de bron zelf op."),
 })
+
+# ---- level 3: measured live ----
+TEXTS.update({
+"step_similar_live.dialog": 'Ik heb het net gemeten met mijn eigen m2v: A lijkt voor {pa} procent, B voor {pb} procent en C voor {pc} procent.',
+"step_similar_live_differs.dialog": 'Deze keer vond mijn m2v zelf {answer} het dichtstbij. Embeddings zijn goed, maar niet perfect – jij begreep het beter.',
+})

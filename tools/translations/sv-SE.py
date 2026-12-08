@@ -535,3 +535,9 @@ STATEMENTS.update({
 "misinformation_hallucinated_source": ("Är en källa äkta bara för att en AI har gett dig dess titel?",
     "Nej. En språkmodell kan hitta på titlar och länkar. Slå upp källan själv."),
 })
+
+# ---- level 3: measured live ----
+TEXTS.update({
+"step_similar_live.dialog": 'Jag mätte det just med min egen m2v: A liknar till {pa} procent, B till {pb} procent och C till {pc} procent.',
+"step_similar_live_differs.dialog": 'Den här gången tyckte min m2v själv att {answer} låg närmast. Embeddings är bra, men inte perfekta – du förstod det bättre.',
+})

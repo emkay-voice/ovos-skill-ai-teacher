@@ -175,6 +175,10 @@ class Similar(Engine):
     grade_from, grade_to = "g7", "g10"
     params = list(_SETS)
     levels = []
+    #: set by the skill: (target id, [option ids]) -> how alike the
+    #: assistant's own embeddings find each option, in percent, or None when
+    #: there is nobody to ask (Emkay's x-ray, emkay.xray.meaning)
+    measure: Optional[Callable[[str, list], Optional[list]]] = None
 
     def make(self, params, rng):
         sid = rng.choice(sorted(k for k, v in SIMILAR.items() if v[2] or params["set"] == "more"))
@@ -183,6 +187,13 @@ class Similar(Engine):
         rng.shuffle(options)
         right = LETTERS[options.index(same)]
         data = {"target": sid, **dict(zip(LETTERS, options))}
+        steps = [Step("similar_is", {"same": same})]
+        pcts = self.measure(sid, options) if self.measure else None
+        if pcts and len(pcts) == len(LETTERS):
+            steps.append(Step("similar_live", {f"p{k}": p for k, p in zip(LETTERS, pcts)}))
+            best = LETTERS[max(range(len(pcts)), key=lambda i: pcts[i])]
+            if best != right:   # the model isn't perfect – and that's a lesson too
+                steps.append(Step("similar_live_differs", {"answer": best}))
+        steps.append(Step("similar_why"))
         return Problem(question="similar", data=data, answer=right, kind=CHOICE, choices=list(LETTERS),
-                       display="?", steps=[Step("similar_is", {"same": same}), Step("similar_why")],
-                       hints=[Step("hint_similar")])
+                       display="?", steps=steps, hints=[Step("hint_similar")])

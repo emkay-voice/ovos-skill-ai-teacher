@@ -535,3 +535,9 @@ STATEMENTS.update({
 "misinformation_hallucinated_source": ("Una font és real només perquè una IA te n'ha donat el títol?",
     "No. Un model de llenguatge es pot inventar títols i enllaços. Busca tu mateix la font."),
 })
+
+# ---- level 3: measured live ----
+TEXTS.update({
+"step_similar_live.dialog": "Ho acabo de mesurar amb el meu propi m2v: A s'assembla un {pa} per cent, B un {pb} per cent i C un {pc} per cent.",
+"step_similar_live_differs.dialog": 'Aquesta vegada el meu propi m2v ha trobat {answer} la més propera. Els embeddings són bons, però no perfectes: tu ho has entès millor.',
+})

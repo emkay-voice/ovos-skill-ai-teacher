@@ -69,6 +69,12 @@ Each question is followed by *why*, which is the actual lesson.
 | **Privacy and life online** | tracking and profiles, feeds and filter bubbles, private browsing, local-only as a trade-off, your rights under the GDPR (access, erasure, consent, age limits, terms) |
 | **Information and knowledge** | misinformation and deepfakes – cloned voices, AI-written news, bots, reverse image search, lateral reading, sources a language model made up |
 
+On Emkay, "which sentence means the same?" is measured live: after the answer
+the teacher asks Emkay's own m2v how alike it finds the three
+(`emkay.xray.meaning`) – *I just measured it with my own m2v: A is 84 percent
+alike …* – and when the model picks another one than the meaning says, the
+teacher says that too: embeddings are good, but not perfect.
+
 Level 4 is in the plan.
 
 ### Follow the code

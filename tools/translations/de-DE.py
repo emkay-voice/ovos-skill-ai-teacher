@@ -536,3 +536,9 @@ STATEMENTS.update({
 "misinformation_hallucinated_source": ("Ist eine Quelle echt, nur weil eine KI dir ihren Titel genannt hat?",
     "Nein. Ein Sprachmodell kann Titel und Links erfinden. Schlag die Quelle selbst nach."),
 })
+
+# ---- level 3: measured live ----
+TEXTS.update({
+"step_similar_live.dialog": 'Ich habe es gerade mit meinem eigenen m2v gemessen: A ist zu {pa} Prozent ähnlich, B zu {pb} Prozent und C zu {pc} Prozent.',
+"step_similar_live_differs.dialog": 'Diesmal fand mein m2v selbst {answer} am nächsten. Embeddings sind gut, aber nicht perfekt – du hast es besser verstanden.',
+})
