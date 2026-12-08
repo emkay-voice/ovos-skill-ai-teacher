@@ -1,0 +1,1 @@
+Yes. Whisper and the voices run in the browser with ONNX Runtime Web – on the processor, or on the graphics card with WebGPU.

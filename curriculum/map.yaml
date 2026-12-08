@@ -74,3 +74,18 @@ g9:
   practise: [profiling/more, rights/more]
 - goal: misinformation_more
   practise: [misinformation/more]
+# level 4: adults and developers (g10 until teacher-core has an adult step, emkay-voice/ovos-teacher-core#22)
+g10:
+- goal: how_ovos_works
+  practise: [pipeline_order/basic, architecture/basic]
+- goal: emkay_in_the_browser
+  practise: [in_the_browser/basic, evaluation/basic]
+- goal: privacy_by_design
+  practise: [by_design/basic, threat_models/basic]
+- goal: family_online
+  practise: [family_safety/basic]
+- goal: fact_checking
+  practise: [fact_checking/basic, talking_about_it/basic]
+- goal: level_four_more
+  practise: [pipeline_order/more, architecture/more, in_the_browser/more, evaluation/more, by_design/more,
+             threat_models/more, family_safety/more, fact_checking/more, talking_about_it/more]

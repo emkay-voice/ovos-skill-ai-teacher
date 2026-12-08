@@ -1,0 +1,1 @@
+Sí. Whisper y las voces se ejecutan en el navegador con ONNX Runtime Web, en el procesador o en la tarjeta gráfica con WebGPU.

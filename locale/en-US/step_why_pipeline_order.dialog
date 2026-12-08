@@ -1,0 +1,1 @@
+The order is set in my configuration, mycroft.conf, under intents and pipeline. The sure steps go first and the guessing ones later, so a sure answer wins over a guess – and the last resort comes last.

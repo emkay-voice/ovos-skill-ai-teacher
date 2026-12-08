@@ -1,0 +1,1 @@
+Yes. Speech recognition, the pipeline, the skills and the voice each send and listen for messages on the messagebus. That's why a part can be swapped or run somewhere else.

@@ -75,7 +75,17 @@ the teacher asks Emkay's own m2v how alike it finds the three
 alike …* – and when the model picks another one than the meaning says, the
 teacher says that too: embeddings are good, but not perfect.
 
-Level 4 is in the plan.
+## Level 4 (adults and developers)
+
+| Track | Topics |
+|---|---|
+| **How AI works** | **which step tries first?** – the facit is the assistant's own pipeline (`mycroft.conf`, intents → pipeline), so it is right on every OpenVoiceOS. OVOS' architecture (the messagebus, plugins, sessions, converse, matching without running), Emkay in the browser (Pyodide, ONNX Runtime, quantisation, WebGPU, the browser's cache), how you know it works (golden utterances, word error rate, every language, children's voices, the weak device) |
+| **Privacy and life online** | privacy by design (data minimisation, local first, showing what leaves, off by default – and what it costs), threat models at home (default passwords, a network of their own, the router, location history), keeping the family safe (talking over watching, scam calls, a family code word against cloned voices, no shame) |
+| **Information and knowledge** | fact-checking in practice (reverse image search, web archives, the first source, metadata as a clue, not proof), talking with family about what they share (ask where it comes from, check together, the feeling behind it) |
+
+The grade ladder of ovos-teacher-core ends at grade 10, so level 4 is in
+grade 10 until it has a step for adults
+([ovos-teacher-core#22](https://github.com/emkay-voice/ovos-teacher-core/issues/22)).
 
 ### Follow the code
 

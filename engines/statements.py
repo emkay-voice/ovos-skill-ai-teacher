@@ -228,3 +228,124 @@ class Misinformation(YesNoEngine):
         "lateral": (YES, False),         # leave the site and see what others say about the source
         "hallucinated_source": (NO, False),  # a source is real because an AI gave you its title
     }
+
+
+# ---- level 4 (adults and developers; g10 until teacher-core has an adult step, #22) ----
+
+class Architecture(YesNoEngine):
+    """OVOS' architecture: the messagebus, the pipeline, plugins, sessions."""
+    id = "architecture"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "messagebus": (YES, True),       # the parts talk by sending messages on a bus
+        "skills_direct": (NO, True),     # skills call each other's functions directly
+        "pipeline_conf": (YES, True),    # the order of the pipeline is set in the configuration
+        "plugins": (YES, True),          # speech recognition, voices and matchers are plugins you can swap
+        "match_without_run": (YES, True),  # you can ask what would match without running a skill
+        "sessions": (YES, False),        # a session carries language, pipeline and context per speaker or device
+        "converse_first": (YES, False),  # a skill in a conversation hears the next sentence before the pipeline
+        "one_language": (NO, False),     # an assistant can only have one language at a time
+    }
+
+
+class InTheBrowser(YesNoEngine):
+    """Emkay in the browser: Pyodide, WebAssembly, models on the device."""
+    id = "in_the_browser"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "pyodide": (YES, True),          # Python runs in the browser, compiled to WebAssembly
+        "needs_server": (NO, True),      # OVOS in a browser needs a server to think
+        "onnx": (YES, True),             # speech models run in the browser with ONNX Runtime
+        "quantization": (YES, True),     # 8-bit weights make a model smaller, a little less exact
+        "cache": (YES, False),           # models are downloaded once and kept by the browser
+        "webgpu": (YES, False),          # WebGPU lets the browser use the graphics card
+        "same_speed": (NO, False),       # WebAssembly is always as fast as native code
+    }
+
+
+class Evaluation(YesNoEngine):
+    """How you know it works: golden utterances, accuracy per language, error rates."""
+    id = "evaluation"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "golden": (YES, True),           # golden utterances: sentences with the answer they must give
+        "one_test": (NO, True),          # one sentence that works shows that the skill works
+        "per_language": (YES, True),     # accuracy must be measured in each language
+        "wer": (YES, True),              # word error rate: how many words speech recognition got wrong
+        "children": (YES, False),        # test with children's and older voices, not only your own
+        "benchmark_device": (YES, False),  # measure on the weak device too, not only the fast one
+    }
+
+
+class ByDesign(YesNoEngine):
+    """Privacy by design and data minimisation, seen through how Emkay is built."""
+    id = "by_design"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "minimisation": (YES, True),     # collect only the data you need
+        "later_fix": (NO, True),         # privacy can be added once the product is done
+        "local_default": (YES, True),    # what can run on the device should
+        "show_network": (YES, True),     # showing what leaves the device builds trust (the network log)
+        "keep_forever": (NO, False),     # keeping everything forever is safest, in case it's needed
+        "default_off": (YES, False),     # recording and sharing should be off until someone turns them on
+        "costs": (YES, False),           # privacy by design costs something: bigger downloads, slower devices
+    }
+
+
+class ThreatModels(YesNoEngine):
+    """What a voice assistant, a smart home and a phone can give away – and to whom."""
+    id = "threat_models"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "who_what": (YES, True),         # a threat model: what to protect, from whom, and how likely
+        "absence": (YES, True),          # a smart home can reveal when nobody is home
+        "default_password": (NO, True),  # the password a device came with is fine to keep
+        "guest_network": (YES, True),    # smart devices on their own network limit the damage
+        "location": (YES, False),        # a phone's location history shows where you live and work
+        "everything": (NO, False),       # you must protect against everything at once
+        "router_updates": (YES, False),  # the router needs updates too
+    }
+
+
+class FamilySafety(YesNoEngine):
+    """Helping children and older people in the family to be safe online."""
+    id = "family_safety"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "talk": (YES, True),             # talking about what they do online works better than watching in secret
+        "filters_enough": (NO, True),    # parental controls alone keep a child safe
+        "scam_calls": (YES, True),       # scammers call older people pretending to be the bank or family
+        "code_word": (YES, True),        # a family code word helps against cloned voices
+        "password_manager": (YES, False),  # a password manager helps the whole family
+        "shame": (NO, False),            # someone who was tricked should be told off
+        "photos_kids": (YES, False),     # ask before posting pictures of children – also your own
+    }
+
+
+class FactChecking(YesNoEngine):
+    """Fact-checking in practice: reverse image search, archives, metadata, the first source."""
+    id = "fact_checking"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "reverse_image": (YES, True),    # a reverse image search finds where a picture first appeared
+        "archive": (YES, True),          # web archives show what a page said before it was changed
+        "first_source": (YES, True),     # find the first source, not the one that shared it
+        "screenshot": (NO, True),        # a screenshot of a post proves that it was written
+        "metadata": (YES, False),        # metadata can tell when and with what a picture was made
+        "metadata_proof": (NO, False),   # metadata can't be changed, so it is proof
+        "fact_checkers": (YES, False),   # fact-checkers show how they checked, so you can check them
+    }
+
+
+class TalkingAboutIt(YesNoEngine):
+    """Talking with family about something they saw and want to share."""
+    id = "talking_about_it"
+    grade_from, grade_to = "g10", "g10"
+    BANK = {
+        "ask_where": (YES, True),        # ask where it comes from, instead of saying it's wrong
+        "ridicule": (NO, True),          # making fun of someone makes them change their mind
+        "check_together": (YES, True),   # check it together, step by step
+        "feelings": (YES, True),         # it's often a feeling that made them share it
+        "own_mistakes": (YES, False),    # telling about your own mistakes makes it easier for others
+        "win": (NO, False),              # the goal is to win the discussion
+    }

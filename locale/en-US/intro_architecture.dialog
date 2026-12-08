@@ -1,0 +1,1 @@
+OpenVoiceOS is many small parts that talk by sending messages on a bus. Let's look at how they fit together.

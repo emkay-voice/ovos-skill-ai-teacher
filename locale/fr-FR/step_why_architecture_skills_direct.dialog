@@ -1,0 +1,1 @@
+Non. Elles envoient des messages sur le bus. Une skill n'a pas besoin de savoir quelle autre skill répond – seulement le message.

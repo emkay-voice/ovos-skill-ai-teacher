@@ -1,0 +1,1 @@
+Rekkefølgen står i oppsettet mitt, mycroft.conf, under intents og pipeline. De sikre stegene kommer først og de som gjetter senere, så et sikkert svar vinner over en gjetning – og nødløsningen kommer sist.

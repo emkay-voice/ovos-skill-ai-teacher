@@ -46,6 +46,8 @@ XRAY_MEANING = "emkay.xray.meaning"
 FOLLOW_FROM = "g7"
 #: values said by name: <field> -> name_<field>_<value>.dialog
 NAMED = ("step", "item", "secret", "stage", "situation", "post")
+#: values that are a pipeline stage too (pipeline_order): <field> -> name_stage_<value>.dialog
+STAGE_FIELDS = ("stage_a", "stage_b", "first")
 #: values that are whole sentences of their own: <field> -> <field>_<value>.dialog
 SENTENCES = ("sentence", "start")
 #: the sentences of "which one means the same?" (similar): <field> -> sim_<value>.dialog
@@ -92,6 +94,8 @@ class AITeacherSkill(TeacherSkill):
             self.engines["predict"].probe = self.probe_sentence
         if "similar" in self.engines:
             self.engines["similar"].measure = self.measure_meaning
+        if "pipeline_order" in self.engines:
+            self.engines["pipeline_order"].pipeline = self.own_pipeline
         for track in TRACKS:
             self.register_intent_file(f"track_{track}.intent", lambda m, t=track: self.handle_track(m, t))
         self.add_event(XRAY_TURN, self.handle_xray_turn)
@@ -117,6 +121,8 @@ class AITeacherSkill(TeacherSkill):
             return names[0] if len(names) < 2 else f'{", ".join(names[:-1])} {words.line("word_or")} {names[-1]}'
         if field == "services" and isinstance(value, list):
             return words.join(value)
+        if field in STAGE_FIELDS and isinstance(value, str) and words.has(f"name_stage_{value}"):
+            return words.line(f"name_stage_{value}")
         if field in NAMED and isinstance(value, str) and words.has(f"name_{field}_{value}"):
             return words.line(f"name_{field}_{value}")
         if field in SENTENCES and isinstance(value, str) and words.has(f"{field}_{value}"):
@@ -306,6 +312,14 @@ class AITeacherSkill(TeacherSkill):
         out = [max(0, round(float(o.get("score") or 0) * 100)) for o in found]
         self._probed[key] = (time.time(), out)
         return out
+
+    def own_pipeline(self):
+        """The pipeline this assistant is configured with (mycroft.conf,
+        intents → pipeline) – the facit of "which step tries first?"."""
+        try:
+            return list((self.config_core.get("intents") or {}).get("pipeline") or []) or None
+        except Exception:
+            return None
 
     # ---- questions about the assistant itself (common query) -----------------
     def local_only(self):

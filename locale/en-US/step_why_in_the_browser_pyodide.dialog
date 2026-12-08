@@ -1,0 +1,1 @@
+Yes. Pyodide is Python compiled to WebAssembly. Emkay runs OpenVoiceOS that way, without a server.

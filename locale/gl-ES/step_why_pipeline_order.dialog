@@ -1,0 +1,1 @@
+A orde está na miña configuración, mycroft.conf, en intents e pipeline. Os pasos seguros van primeiro e os que adiviñan despois, para que unha resposta segura gañe a unha suposición; e o último recurso vai ao final.

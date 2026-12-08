@@ -1,3 +1,4 @@
+import os
 """The skill on a fake bus: lessons, the live demo, and answers about itself."""
 import pytest
 from ovos_bus_client.message import Message
@@ -391,3 +392,46 @@ def test_without_m2v_the_lesson_goes_on(skill, monkeypatch):
     p = skill.engines["similar"].generate("basic", 1)
     assert [s.key for s in p.steps] == ["similar_is", "similar_why"]
     assert skill.measure_meaning("time", ["time_same", "time_what", "time_go"]) is None
+
+
+# ---- level 4 --------------------------------------------------------------
+
+LEVEL4 = ["pipeline_order", "architecture", "in_the_browser", "evaluation", "by_design", "threat_models",
+          "family_safety", "fact_checking", "talking_about_it"]
+
+
+@pytest.mark.parametrize("code", sorted(os.listdir(os.path.join(os.path.dirname(__file__), "..", "locale"))))
+def test_level_four_is_said(skill, monkeypatch, code):
+    lang(monkeypatch, code)
+    r = skill._teacher().renderer
+    for eid in LEVEL4:
+        for seed in range(12):
+            p = skill.engines[eid].generate("more", seed)
+            for key, data in [(f"q_{p.question}", p.data)] + [("step_" + s.key, s.data) for s in p.steps]:
+                text = r.line(key, data)
+                assert text and "{" not in text and "_" not in text.split()[0], (eid, key, text)
+
+
+def test_which_step_tries_first(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    monkeypatch.setattr(skill, "own_pipeline", lambda: ["ovos-stop-pipeline-plugin-high", "ovos-adapt-pipeline-plugin-high",
+                                                       "ovos-padatious-pipeline-plugin-high",
+                                                       "ovos-fallback-pipeline-plugin-low"])
+    skill.engines["pipeline_order"].pipeline = skill.own_pipeline
+    r = skill._teacher().renderer
+    for seed in range(20):
+        p = skill.engines["pipeline_order"].generate("more", seed)
+        order = ["stop", "adapt", "padatious", "fallback"]
+        a, b = p.data["stage_a"], p.data["stage_b"]
+        assert p.answer == ("a" if order.index(a) < order.index(b) else "b")
+        q = r.line("q_pipeline_order", p.data)
+        said = r.line("step_" + p.steps[0].key, p.steps[0].data)
+        assert "{" not in q and "{" not in said and "of the 4 steps" in said
+    assert "Adapt" in r.line("q_pipeline_order", {"stage_a": "adapt", "stage_b": "fallback"})
+
+
+def test_the_default_pipeline(skill, monkeypatch):
+    monkeypatch.setattr(skill, "own_pipeline", lambda: None)
+    skill.engines["pipeline_order"].pipeline = skill.own_pipeline
+    p = skill.engines["pipeline_order"].generate("basic", 3)
+    assert p.answer in ("a", "b") and p.data["stage_a"] != p.data["stage_b"]

@@ -1,0 +1,1 @@
+Ordningen står i min konfiguration, mycroft.conf, under intents och pipeline. De säkra stegen kommer först och de gissande senare, så att ett säkert svar vinner över en gissning – och nödlösningen kommer sist.

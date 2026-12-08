@@ -1,0 +1,1 @@
+L'ordine è nella mia configurazione, mycroft.conf, sotto intents e pipeline. I passi sicuri vanno prima e quelli che indovinano dopo, così una risposta sicura vince su un'ipotesi; e l'ultima risorsa viene per ultima.

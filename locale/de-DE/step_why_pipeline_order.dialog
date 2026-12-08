@@ -1,0 +1,1 @@
+Die Reihenfolge steht in meiner Konfiguration, mycroft.conf, unter intents und pipeline. Die sicheren Schritte kommen zuerst und die ratenden später, damit eine sichere Antwort gegen ein Raten gewinnt – und die letzte Rettung kommt zuletzt.

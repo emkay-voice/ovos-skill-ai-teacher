@@ -1,0 +1,1 @@
+Yes. In mycroft.conf, under intents and pipeline. You can change it, or leave a step out.

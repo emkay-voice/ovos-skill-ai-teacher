@@ -1,0 +1,1 @@
+OpenVoiceOS besteht aus vielen kleinen Teilen, die sich über einen Bus Nachrichten schicken. Schauen wir, wie sie zusammenpassen.
