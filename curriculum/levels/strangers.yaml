@@ -1,0 +1,7 @@
+# strangers, easy to hard: the first questions, then all of them.
+- id: basic
+  grade: g1
+  params: {set: basic}
+- id: more
+  grade: g2
+  params: {set: more}

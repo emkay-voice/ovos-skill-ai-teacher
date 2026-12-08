@@ -1,0 +1,31 @@
+# Our own reading of what the youngest school years (6–9) can learn about how
+# an assistant like Emkay works, about privacy online and about checking where
+# something comes from – after "teknologiforståelse" in the Danish curricula
+# from 2027/28 and the online-safety advice of public bodies. Level 1 of the
+# AI Teacher plan; the later levels come on top.
+k:
+- goal: four_steps
+  practise: [steps/next]
+- goal: wake_word
+  practise: [listening/basic]
+- goal: what_is_private
+  practise: [share_online/basic]
+- {goal: see_it_live, kind: practical, activity: activity_xray}
+g1:
+- goal: emkay_guesses
+  practise: [guessing/basic]
+- goal: good_and_bad_secrets
+  practise: [secrets/basic]
+- goal: who_is_there
+  practise: [strangers/basic]
+- goal: is_it_true
+  practise: [sources/basic]
+g2:
+- goal: four_steps_back
+  practise: [steps/before]
+- goal: listening_more
+  practise: [listening/more, guessing/more]
+- goal: private_more
+  practise: [share_online/more, secrets/more, strangers/more]
+- goal: check_before_sharing
+  practise: [sources/more]

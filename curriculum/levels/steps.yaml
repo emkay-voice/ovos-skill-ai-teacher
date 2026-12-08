@@ -1,0 +1,7 @@
+# The four steps: what comes next, then what comes just before.
+- id: next
+  grade: k
+  params: {mode: next, options: 3}
+- id: before
+  grade: g1
+  params: {mode: before, options: 3}

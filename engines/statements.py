@@ -1,0 +1,83 @@
+"""Yes-or-no questions about how the assistant works, and who is on the other
+side online.
+
+Each engine has a bank of questions, by id, with the right answer. The teacher
+asks ``q_<engine>_<id>`` and explains with ``step_why_<engine>_<id>`` – the
+"why" is the lesson, more than the yes or the no. A level is the part of the
+bank it asks from: ``basic`` for the youngest, ``more`` adds the rest.
+"""
+from ovos_teacher_core.engine import CHOICE, VOICE, Engine, Param, Problem, Step
+
+YES, NO = "yes", "no"
+
+
+class YesNoEngine(Engine):
+    voice_fit = VOICE
+    grade_from, grade_to = "k", "g3"
+    #: id -> (right answer, in the basic set)
+    BANK = {}
+
+    params = [Param("set", "choice", "basic", choices=["basic", "more"])]
+    levels = []   # curriculum/levels/<engine>.yaml
+
+    def make(self, params, rng):
+        pool = [k for k, (_, basic) in self.BANK.items() if basic or params["set"] == "more"]
+        sid = rng.choice(sorted(pool))
+        right = self.BANK[sid][0]
+        key = f"{self.id}_{sid}"
+        return Problem(question=key, data={}, answer=right, kind=CHOICE, choices=[YES, NO],
+                       display="?", steps=[Step("why_" + key)])
+
+
+class Listening(YesNoEngine):
+    """The wake word, and that the voice becomes words before it is understood."""
+    id = "listening"
+    BANK = {
+        "wake_word": (YES, True),       # it listens for one word all the time
+        "after_word": (YES, True),      # after the wake word it hears what you say
+        "saves_all": (NO, True),        # it records and keeps everything said
+        "needs_word": (YES, True),      # you say the wake word before a question
+        "voice_to_words": (YES, False),  # the voice becomes words before it is understood
+        "other_house": (NO, False),     # it hears you from another house
+    }
+
+
+class Guessing(YesNoEngine):
+    """The assistant guesses; it is not alive and can be wrong."""
+    id = "guessing"
+    BANK = {
+        "alive": (NO, True),
+        "guesses": (YES, True),
+        "always_right": (NO, True),
+        "knows_like_you": (NO, False),
+        "mumble": (YES, False),          # it can misunderstand when you mumble
+        "feelings": (NO, False),         # it is sad when you shout at it
+    }
+
+
+class Sources(YesNoEngine):
+    """Checking where something comes from before you believe it or pass it on."""
+    id = "sources"
+    BANK = {
+        "all_true": (NO, True),          # everything on the internet is true
+        "many_shared": (NO, True),       # something is true because many have shared it
+        "who_wrote": (YES, True),        # check who wrote it before you share it
+        "ask_adult": (YES, True),        # ask a grown-up when you're not sure
+        "share_first": (NO, False),      # pass it on before you've checked it
+        "fake_pictures": (YES, False),   # pictures and videos can be changed or made by a computer
+        "headline": (NO, False),         # the whole story is in the headline
+        "assistant_wrong": (YES, False),  # an assistant like Emkay can be wrong too
+    }
+
+
+class Strangers(YesNoEngine):
+    """Who is on the other side online."""
+    id = "strangers"
+    BANK = {
+        "always_know": (NO, True),       # you always know who you write with in a game
+        "adult_as_child": (YES, True),   # a grown-up can pretend to be a child
+        "tell_adult": (YES, True),       # tell a grown-up when something online feels wrong
+        "nice_is_friend": (NO, False),   # someone nice in a game is always a real friend
+        "meet_alone": (NO, False),       # meet someone from the internet without a grown-up knowing
+        "send_photo": (NO, False),       # send a photo of yourself to someone you don't know
+    }

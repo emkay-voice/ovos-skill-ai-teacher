@@ -1,0 +1,219 @@
+"""AI Teacher: artificial intelligence, privacy and checking sources – with the
+assistant itself as the textbook.
+
+Built on ovos-teacher-core, which does the teaching – the lesson (I show you,
+we do one together, you practise), quick practice, the quiz, levels, reviews
+and learners. This skill brings the subject: the engines, the words, and two
+things only an assistant can do about itself:
+
+* **The live demo** ("how does Emkay hear me?"): on an assistant with an
+  x-ray (Emkay, ``emkay.xray.*``) the teacher opens it, asks the child to say
+  something – then something that makes no sense – and talks about what the
+  x-ray saw: what was heard, which stage understood it and how sure it was,
+  the best guess, what left the house. The child's sentences go through the
+  real pipeline, not through the teacher. Then the lesson.
+* **Honest answers about itself** ("do you always listen?", "do you send
+  what I say to anyone?"), from how it is set up right now (about.py) – asked
+  of the whole assistant through OVOS' common query, with "shall I show you?"
+  afterwards where there is an x-ray.
+"""
+import time
+from os.path import dirname, join
+
+from ovos_bus_client.message import Message
+from ovos_teacher_core.lesson import Lesson
+from ovos_teacher_core.skill import TeacherSkill
+from ovos_teacher_core.speech import Renderer
+from ovos_utils import classproperty
+from ovos_utils.process_utils import RuntimeRequirements
+
+from . import about, demo
+from .engines import TRACKS, all_engines
+
+XRAY_PING = "emkay.xray.ping"
+XRAY_SHOW = "emkay.xray.show"
+XRAY_HIDE = "emkay.xray.hide"
+XRAY_TURN = "emkay.xray.turn"
+#: values said by name: <field> -> name_<field>_<value>.dialog
+NAMED = ("step", "item", "secret", "stage")
+#: how long the demo waits for the child to say something (seconds)
+DEMO_WAIT = 90
+
+
+class AITeacherSkill(TeacherSkill):
+    teacher_id = "ai"
+
+    @classproperty
+    def runtime_requirements(self):
+        # everything happens on the device: no network needed at any time
+        return RuntimeRequirements(
+            internet_before_load=False, network_before_load=False,
+            requires_internet=False, requires_network=False,
+            no_internet_fallback=True, no_network_fallback=True)
+
+    @property
+    def curriculum_dir(self):
+        return join(dirname(__file__), "curriculum")
+
+    @property
+    def locale_root(self):
+        return join(dirname(__file__), "locale")
+
+    def make_engines(self):
+        return all_engines()
+
+    def initialize(self):
+        super().initialize()
+        self._demo = None          # the live demo going on: {"round", "since", "learner", "track", "seen"}
+        for track in TRACKS:
+            self.register_intent_file(f"track_{track}.intent", lambda m, t=track: self.handle_track(m, t))
+        self.add_event(XRAY_TURN, self.handle_xray_turn)
+
+    # ---- how values are said -------------------------------------------------
+    def _words(self, lang) -> Renderer:
+        if not hasattr(self, "_renderers"):
+            self._renderers = {}
+        if lang not in self._renderers:
+            self._renderers[lang] = Renderer(lang, [self.locale_root])
+        return self._renderers[lang]
+
+    def say_value(self, value, field, lang):
+        words = self._words(lang)
+        if field == "choices" and isinstance(value, list):
+            names = [words.line(f"name_step_{v}") for v in value]
+            return names[0] if len(names) < 2 else f'{", ".join(names[:-1])} {words.line("word_or")} {names[-1]}'
+        if field == "services" and isinstance(value, list):
+            return words.join(value)
+        if field in NAMED and isinstance(value, str) and words.has(f"name_{field}_{value}"):
+            return words.line(f"name_{field}_{value}")
+        if field == "answer" and isinstance(value, str):
+            # yes / no / good / bad, or a step by its name
+            for key in (f"name_answer_{value}", f"name_step_{value}"):
+                if words.has(key):
+                    return words.line(key)
+        return None
+
+    def parse_answer(self, utterance, problem, lang):
+        """Yes and no (also "true", "wrong"), good and bad, or a step by its name."""
+        if problem is None:
+            return super().parse_answer(utterance, problem, lang)
+        said = f" {(utterance or '').lower().strip(' .!?')} "
+        found = []
+        for choice in problem.choices or []:
+            for phrase in self.voc_list(f"choice_{choice}") or []:
+                at = said.rfind(f" {phrase.lower()} ")
+                if at >= 0:
+                    found.append((at, choice))
+        if found:
+            return max(found)[1]          # the last one said: "not sound but words"
+        return None
+
+    # ---- the tracks: "how does Emkay hear me?", "what is private?" ----------
+    def track_engine(self, learner, track) -> str:
+        """The engine in a track to do now: the first not tried yet in order,
+        else the one tried least – among those that fit the learner's grade."""
+        from ovos_teacher_core.grades import in_band
+        eids = [e for e in TRACKS[track] if in_band(learner["grade"], self.engines[e].grade_from,
+                                                     self.engines[e].grade_to)] or TRACKS[track]
+        return min(eids, key=lambda e: (self.progress.tried(learner, self.teacher_id, e), eids.index(e)))
+
+    def handle_track(self, message, track):
+        learner = self._learner()
+        if not learner:
+            return
+        eid = self.track_engine(learner, track)
+        if track == "ai" and self.has_xray(message):
+            self.start_demo(message, learner, eid)
+            return
+        self.run(Lesson(self._teacher(), learner, eid))
+
+    # ---- the live demo -------------------------------------------------------
+    def has_xray(self, message=None) -> bool:
+        """Does this assistant have an x-ray (Emkay)? Nobody answers on other OVOS."""
+        ping = message.forward(XRAY_PING) if message is not None else Message(XRAY_PING)
+        reply = self.bus.wait_for_response(ping, XRAY_PING + ".response", timeout=1)
+        return bool(reply and reply.data.get("available"))
+
+    def start_demo(self, message, learner, eid):
+        """Explain the four steps, open the x-ray and ask the child to say
+        something. The sentence goes through the real pipeline; the x-ray's
+        account of it comes back as emkay.xray.turn (handle_xray_turn)."""
+        self._say("demo_intro")
+        self.bus.emit(message.forward(XRAY_SHOW))
+        self._demo = {"round": 1, "since": time.time() * 1000, "learner": learner, "engine": eid, "seen": set()}
+        self.schedule_event(self._demo_timeout, DEMO_WAIT, name="ai_teacher_demo")
+        self.say(self._teacher().renderer.line("demo_ask"), expect_response=True)
+
+    def _demo_timeout(self, _message=None):
+        if self._demo is not None:
+            self._demo = None
+            self._say("demo_nothing")
+
+    def handle_xray_turn(self, message):
+        d = self._demo
+        turn = message.data or {}
+        if d is None or turn.get("id") in d["seen"] or not demo.counts(turn, d["since"], self.skill_id):
+            return
+        d["seen"].add(turn.get("id"))
+        self.cancel_scheduled_event("ai_teacher_demo")
+        r = self._teacher().renderer
+        for key, data in demo.comment(turn, nonsense=d["round"] == 2):
+            self.say(r.line(key, data))
+        if d["round"] == 1:
+            d["round"], d["since"] = 2, time.time() * 1000
+            self.schedule_event(self._demo_timeout, DEMO_WAIT, name="ai_teacher_demo")
+            self.say(r.line("demo_ask_nonsense"), expect_response=True)
+            return
+        self._demo = None
+        self._say("demo_end")
+        self.bus.emit(message.forward(XRAY_HIDE))
+        self.run(Lesson(self._teacher(), d["learner"], d["engine"]))
+
+    # ---- questions about the assistant itself (common query) -----------------
+    def local_only(self):
+        """Is the device local only right now? (ovos.local_only.status – the
+        PHAL plugin of a device that can; None where nobody answers)."""
+        reply = self.bus.wait_for_response(Message("ovos.local_only.status"), "ovos.local_only.status.response",
+                                           timeout=1)
+        return bool(reply.data.get("enabled")) if reply else None
+
+    def about_kind(self, utterance: str):
+        said = f" {(utterance or '').lower().strip(' .!?')} "
+        for kind in about.KINDS:
+            if any(f" {p.lower()} " in said for p in self.voc_list(f"about_{kind}") or []):
+                return kind
+        return None
+
+    def answer_question(self, utterance):
+        kind = self.about_kind(utterance)
+        if not kind:
+            return None
+        from ovos_config import Configuration
+        facts = about.facts(Configuration(), self.local_only() if kind == "send" else None)
+        r = self._teacher().renderer
+        answer = " ".join(r.line(key, data) for key, data in about.answer(kind, facts))
+        out = {"answer": answer, "conf": 0.95, "kind": "about"}
+        if kind in ("listen", "send", "how") and self.has_xray():
+            out.update(offer="offer_xray", offer_data={}, xray=True)
+        return out
+
+    def handle_question_action(self, message):
+        # the question's own sentence, for the x-ray: by the time "yes" is
+        # said to the offer, "yes" is the newest sentence
+        if message.data.get("skill_id") == self.skill_id:
+            self._asked = (message.context or {}).get("utterance_id")
+        super().handle_question_action(message)
+
+    def after_answer(self, data):
+        if data.get("xray"):
+            asked = getattr(self, "_asked", None)
+            self.bus.emit(Message(XRAY_SHOW, {"id": asked} if asked else {}))
+            self._say("xray_shown")
+            return
+        super().after_answer(data)
+
+    def stop(self):
+        if self._demo is not None:
+            self._demo = None
+            self.cancel_scheduled_event("ai_teacher_demo")
+        return super().stop()

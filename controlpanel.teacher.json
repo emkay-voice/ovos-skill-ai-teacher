@@ -1,0 +1,18 @@
+{
+ "controlpanel": 1,
+ "id": "ai-teacher",
+ "title": "ai.title",
+ "group": "everyday",
+ "order": 64,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.teacher.ai.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "ai.intro"
+  },
+  {
+   "type": "teacher-core"
+  }
+ ]
+}

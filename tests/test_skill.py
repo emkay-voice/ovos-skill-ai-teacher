@@ -1,0 +1,164 @@
+"""The skill on a fake bus: lessons, the live demo, and answers about itself."""
+import pytest
+from ovos_bus_client.message import Message
+from ovos_utils.fakebus import FakeBus
+
+from ovos_skill_ai_teacher import AITeacherSkill
+
+
+@pytest.fixture
+def skill(tmp_path):
+    AITeacherSkill.__del__ = lambda self: None
+    bus = FakeBus()
+    s = AITeacherSkill(bus=bus, skill_id="ovos-skill-ai-teacher.test")
+    s.settings["learners_file"] = str(tmp_path / "learners.json")
+    s.initialize()
+    s.said, s.answers, s.sent = [], [], []
+    s.speak = lambda text, *a, **k: s.said.append(text)
+    s.say = lambda text, *a, **k: s.said.append(text)
+
+    def get_response(dialog=None, *a, **k):
+        s.said.append(dialog)
+        return s.answers.pop(0) if s.answers else None
+    s.get_response = get_response
+    s.ask_yesno = lambda prompt, *a, **k: (s.said.append(prompt), s.answers.pop(0) if s.answers else None)[1]
+    s.wait_for_answer = lambda: s.answers.pop(0) if s.answers else None
+    s.gui = None
+    for t in ("emkay.xray.show", "emkay.xray.hide"):
+        bus.on(t, lambda m, t=t: s.sent.append((t, (Message.deserialize(m) if isinstance(m, str) else m).data)))
+    yield s
+    s.shutdown()
+
+
+def lang(monkeypatch, value):
+    monkeypatch.setattr(AITeacherSkill, "lang", property(lambda self: value))
+
+
+def xray(skill):
+    """An assistant with an x-ray (Emkay): emkay.xray.ping is answered."""
+    def pong(m):
+        m = Message.deserialize(m) if isinstance(m, str) else m
+        skill.bus.emit(m.response({"available": True, "depth": 1}))
+    skill.bus.on("emkay.xray.ping", pong)
+
+
+def text(skill):
+    return " ".join(t for t in skill.said if isinstance(t, str))
+
+
+def test_a_danish_lesson_in_privacy(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    skill.answers = ["jeg hedder Ida", "hun er syv år"] + ["nej"] * 12
+    skill.handle_track(Message("x", {}), "privacy")
+    t = text(skill)
+    assert "Ida" in t and "nettet" in t
+    assert skill.progress.tried(skill.progress.learner(), "ai", "share_online") > 0
+
+
+def test_the_track_goes_on_to_what_is_not_tried():
+    from ovos_skill_ai_teacher.engines import TRACKS
+    assert TRACKS["privacy"][0] == "share_online"
+
+
+@pytest.mark.parametrize("said,choices,answer", [
+    ("det er rigtigt", ["yes", "no"], "yes"),
+    ("forkert", ["yes", "no"], "no"),
+    ("en dårlig", ["good", "bad"], "bad"),
+    ("ikke lyden men ordene", ["sound", "words", "answer"], "words"),
+    ("at forstå", ["meaning", "answer", "sound"], "meaning"),
+    ("bananer", ["yes", "no"], None),
+])
+def test_answers_are_heard(skill, monkeypatch, said, choices, answer):
+    lang(monkeypatch, "da-DK")
+    from ovos_teacher_core.engine import Problem
+    p = Problem(question="q", data={}, answer=choices[0], kind="choice", choices=choices)
+    assert skill.parse_answer(said, p, "da-DK") == answer
+
+
+def test_without_an_xray_the_lesson_starts_at_once(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    skill.progress.add("sam", "k")
+    skill.answers = ["I don't know"] * 12
+    skill.handle_track(Message("x", {}), "ai")
+    assert skill._demo is None and not skill.sent
+    assert skill.progress.tried(skill.progress.learner(), "ai", "steps") > 0
+
+
+def test_the_live_demo(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    xray(skill)
+    skill.progress.add("sam", "k")
+    skill.handle_track(Message("x", {}), "ai")
+    assert skill.sent[0][0] == "emkay.xray.show"
+    assert skill._demo["round"] == 1 and "Say something" in text(skill)
+    since = skill._demo["since"]
+
+    def child_said(heard, winner, stages=()):
+        skill.bus.emit(Message("emkay.xray.turn", {
+            "id": heard, "final": True, "t0": since + 1000, "heard": {"text": heard}, "stages": list(stages),
+            "winner": winner, "network": [], "voice": {"place": "device"}}))
+
+    child_said("what time is it", {"plugin": "ovos-padatious-pipeline-plugin",
+                                   "skill_id": "ovos-skill-date-time.openvoiceos", "conf": 1.0})
+    assert "100 percent sure, so the date time skill answered" in text(skill)
+    assert skill._demo["round"] == 2 and "makes no sense" in text(skill)
+    skill.answers = ["I don't know"] * 12
+    since = skill._demo["since"]
+    child_said("blorp zorp", {"plugin": "ovos-fallback-pipeline-plugin", "skill_id": "ovos-skill-fallback-unknown.x"},
+               [{"plugin": "ovos-padatious-pipeline-plugin", "result": "no", "guess": {"skill_id": "ovos-skill-alerts.x", "conf": 0.83}}])
+    t = text(skill)
+    assert "Padatious guessed alerts – but was only 83 percent sure" in t
+    assert "Now it's your turn" in t
+    assert skill._demo is None and skill.sent[-1][0] == "emkay.xray.hide"
+    assert skill.progress.tried(skill.progress.learner(), "ai", "steps") > 0
+
+
+def test_the_demo_ignores_its_own_sentence(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    xray(skill)
+    skill.progress.add("sam", "k")
+    skill.handle_track(Message("x", {}), "ai")
+    since = skill._demo["since"]
+    skill.bus.emit(Message("emkay.xray.turn", {"id": "a", "final": True, "t0": since + 1, "about_xray": True,
+                                               "heard": {"text": "how does emkay hear me"}, "stages": []}))
+    assert skill._demo["round"] == 1
+
+
+def config(monkeypatch, cfg):
+    import ovos_config
+    monkeypatch.setattr(ovos_config, "Configuration", lambda: cfg)
+
+
+def test_do_you_always_listen(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    config(monkeypatch, {"listener": {"wake_word": "hey_emkay", "hybrid_listen": True},
+                         "hotwords": {"hey_emkay": {"utterance": "hey emkay"}},
+                         "stt": {"module": "ovos-stt-plugin-whisper-browser"}, "tts": {"module": "ovos-tts-plugin-piper-browser"}})
+    qa = skill.answer_question("lytter du altid?")
+    assert "kun efter ét ord: hey emkay" in qa["answer"] and "lytter jeg videre" in qa["answer"]
+    assert qa["conf"] > 0.9 and "offer" not in qa         # no x-ray here: nothing to show
+
+
+def test_do_you_send_what_i_say(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    xray(skill)
+    config(monkeypatch, {"listener": {}, "stt": {"module": "ovos-stt-plugin-server",
+                                                 "ovos-stt-plugin-server": {"url": "https://stt.example.org"}},
+                         "tts": {"module": "ovos-tts-plugin-piper-browser"}})
+    qa = skill.answer_question("do you send what I say to anyone")
+    assert "sent to stt.example.org" in qa["answer"] and qa["offer"] == "offer_xray"
+    skill.bus.on("ovos.local_only.status", lambda m: skill.bus.emit(
+        (Message.deserialize(m) if isinstance(m, str) else m).response({"enabled": True})))
+    assert "local only" in skill.answer_question("do you send what I say")["answer"]
+
+
+def test_other_questions_are_left_to_others(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    assert skill.answer_question("what is the capital of France") is None
+
+
+def test_shall_i_show_you(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    skill._asked = "u-42"
+    skill.after_answer({"xray": True})
+    assert skill.sent == [("emkay.xray.show", {"id": "u-42"})]

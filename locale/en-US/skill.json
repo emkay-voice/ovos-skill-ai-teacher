@@ -1,0 +1,28 @@
+{
+ "skill_id": "ovos-skill-ai-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-ai-teacher",
+ "package_name": "ovos-skill-ai-teacher",
+ "pip_spec": "ovos-skill-ai-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "AI Teacher",
+ "description": "A patient teacher of artificial intelligence, privacy and checking sources, with the assistant itself as the textbook: see live how it hears you and guesses, what is private online, and whether something is true.",
+ "examples": [
+  "How does Emkay hear me?",
+  "What is private?",
+  "Is everything on the internet true?",
+  "Do you always listen?",
+  "Do you send what I say to anyone?",
+  "AI quiz"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "ai",
+  "privacy",
+  "online-safety",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-ai-teacher/main/icon.png"
+}
