@@ -1,0 +1,7 @@
+# next_word, easy to hard: the first questions, then all of them.
+- id: basic
+  grade: g3
+  params: {set: basic}
+- id: more
+  grade: g4
+  params: {set: more}

@@ -23,6 +23,7 @@ the shared library behind Emkay's teachers, like the
 - "What is private?", "hvad er privat?"
 - "Is everything on the internet true?", "er alt på nettet sandt?"
 - "Teach me about AI", "let's practise the wake word", "let's practise secrets"
+- "Let's practise guessing what Emkay does", "let's practise passwords", "let's practise would you click"
 - "AI quiz" – children take turns, each at their own level
 - "Show me all the AI teacher examples"
 - "It's Sofie's turn"
@@ -50,9 +51,33 @@ it on the question.
 | **Privacy and life online** | what you may share with someone online you don't know, good and bad secrets, who is on the other side |
 | **Information and knowledge** | is everything online true, shares don't make it truer, check who wrote it before you share, pictures can be made by a computer, an assistant can be wrong too |
 
-Each question is followed by *why*, which is the actual lesson. The levels
-after this one (how a machine learns, embeddings, language models, data
-collection, checking sources and deepfakes …) are in the plan.
+## Level 2 (age 10–13)
+
+| Track | Topics |
+|---|---|
+| **How AI works** | **guess what Emkay does** (below), how a machine learns from examples, sure isn't the same as right, data comes from people, a language model guesses **the next word** (and the child guesses with it) |
+| **Privacy and life online** | **would you click?** – a message, a link, an app that wants something: yes or no, and why. Good passwords, your digital footprint, free apps, what an app wants access to |
+| **Information and knowledge** | **ad, opinion or news?**, find who said it first, compare with independent sources, screenshots and old stories, who gains from you believing it, checking Emkay's own answer from Wikipedia |
+
+Each question is followed by *why*, which is the actual lesson. Levels 3 and 4
+(embeddings, the language model's own next-word guesses, data collection,
+deepfakes …) are in the plan.
+
+### Guess what Emkay does
+
+"Does Emkay understand this: *wat tim is it*?" The child guesses – and the
+assistant itself is the answer key. The teacher asks the real pipeline what it
+would do with the sentence (ovos-core's `intent.service.intent.get`, which
+matches without running any skill; the lesson's own conversation, stop, common
+query and fallback are left out) and says how it went: *I just asked myself:
+Padatious would have understood it, 81 percent sure, and the date time skill
+would have answered.* Then why: a spelling mistake often works, another
+language doesn't, half a sentence is too little. On an OpenVoiceOS that doesn't
+answer, the expected answer is used.
+
+On Emkay, "show me how you understood that" and **Show the code** in the x-ray
+show the code that answered a sentence – the practical goal at the end of level
+2.
 
 ## The live demo
 

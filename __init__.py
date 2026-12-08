@@ -35,7 +35,17 @@ XRAY_SHOW = "emkay.xray.show"
 XRAY_HIDE = "emkay.xray.hide"
 XRAY_TURN = "emkay.xray.turn"
 #: values said by name: <field> -> name_<field>_<value>.dialog
-NAMED = ("step", "item", "secret", "stage")
+NAMED = ("step", "item", "secret", "stage", "situation", "post")
+#: values that are whole sentences of their own: <field> -> <field>_<value>.dialog
+SENTENCES = ("sentence", "start")
+#: what a choice or an answer is called: the first of these that exists
+CHOICE_NAMES = ("name_step_{}", "name_word_{}", "name_answer_{}")
+#: the stages "guess what Emkay does" leaves out when it asks the pipeline:
+#: the teacher's own conversation, stop, and the stages that would search the
+#: web or answer anything (common query, fallback, persona)
+PREDICT_SKIP = ["converse", "stop", "common_query", "common-query", "fallback", "persona"]
+#: how long an answer from the pipeline is kept (seconds)
+PREDICT_KEEP = 600
 #: how long the demo waits for the child to say something (seconds)
 DEMO_WAIT = 90
 
@@ -65,6 +75,9 @@ class AITeacherSkill(TeacherSkill):
     def initialize(self):
         super().initialize()
         self._demo = None          # the live demo going on: {"round", "since", "learner", "track", "seen"}
+        self._probed = {}          # (lang, sentence id) -> (time, what the pipeline would do)
+        if "predict" in self.engines:
+            self.engines["predict"].probe = self.probe_sentence
         for track in TRACKS:
             self.register_intent_file(f"track_{track}.intent", lambda m, t=track: self.handle_track(m, t))
         self.add_event(XRAY_TURN, self.handle_xray_turn)
@@ -77,20 +90,26 @@ class AITeacherSkill(TeacherSkill):
             self._renderers[lang] = Renderer(lang, [self.locale_root])
         return self._renderers[lang]
 
+    def _choice_name(self, words, value):
+        for key in CHOICE_NAMES:
+            if words.has(key.format(value)):
+                return words.line(key.format(value))
+        return None
+
     def say_value(self, value, field, lang):
         words = self._words(lang)
         if field == "choices" and isinstance(value, list):
-            names = [words.line(f"name_step_{v}") for v in value]
+            names = [self._choice_name(words, v) or str(v) for v in value]
             return names[0] if len(names) < 2 else f'{", ".join(names[:-1])} {words.line("word_or")} {names[-1]}'
         if field == "services" and isinstance(value, list):
             return words.join(value)
         if field in NAMED and isinstance(value, str) and words.has(f"name_{field}_{value}"):
             return words.line(f"name_{field}_{value}")
+        if field in SENTENCES and isinstance(value, str) and words.has(f"{field}_{value}"):
+            return words.line(f"{field}_{value}")
         if field == "answer" and isinstance(value, str):
-            # yes / no / good / bad, or a step by its name
-            for key in (f"name_answer_{value}", f"name_step_{value}"):
-                if words.has(key):
-                    return words.line(key)
+            # yes / no / good / bad, a step or a word by its name
+            return self._choice_name(words, value)
         return None
 
     def parse_answer(self, utterance, problem, lang):
@@ -168,6 +187,33 @@ class AITeacherSkill(TeacherSkill):
         self._say("demo_end")
         self.bus.emit(message.forward(XRAY_HIDE))
         self.run(Lesson(self._teacher(), d["learner"], d["engine"]))
+
+    # ---- "guess what Emkay does": the pipeline is the facit -----------------
+    def probe_sentence(self, sid):
+        """What the assistant would do with sentence `sid` (in the learner's
+        language) – asked of the real pipeline, which matches without running
+        anything (ovos-core, intent.service.intent.get). None when nobody
+        answers: then the engine uses what it expects."""
+        key = (self.lang, sid)
+        kept = self._probed.get(key)
+        if kept and time.time() - kept[0] < PREDICT_KEEP:
+            return kept[1]
+        words = self._words(self.lang)
+        if not words.has(f"sentence_{sid}"):
+            return None
+        text = words.line(f"sentence_{sid}")
+        reply = self.bus.wait_for_response(
+            Message("intent.service.intent.get", {"utterance": text, "lang": self.lang,
+                                                  "exclude_pipeline": PREDICT_SKIP}),
+            "intent.service.intent.reply", timeout=3)
+        intent = (reply.data or {}).get("intent") if reply else None
+        if reply is None or (intent or {}).get("skill_id") == self.skill_id:
+            # nobody answered – or an older ovos-core that can't leave out
+            # converse, so the lesson itself "understood" it: not a facit
+            return None
+        out = demo.predicted(intent)
+        self._probed[key] = (time.time(), out)
+        return out
 
     # ---- questions about the assistant itself (common query) -----------------
     def local_only(self):

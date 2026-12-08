@@ -82,3 +82,14 @@ def counts(turn: dict, since: float, skill_id: str) -> bool:
     return bool(turn.get("final")) and not turn.get("about_xray") \
         and (turn.get("t0") or 0) >= since \
         and ((turn.get("winner") or {}).get("skill_id") != skill_id)
+
+
+def predicted(intent: Optional[dict]) -> dict:
+    """What the pipeline said it would do with a sentence (ovos-core's
+    intent.service.intent.reply "intent", or None) – for "guess what Emkay
+    does": understood or not, by which stage, which skill, how sure."""
+    if not intent:
+        return {"understood": False}
+    conf = next((intent[k] for k in ("conf", "confidence") if isinstance(intent.get(k), (int, float))), None)
+    return {"understood": True, "stage": stage_key(intent.get("intent_service")),
+            "skill": skill_words(intent.get("skill_id")), "pct": pct(conf)}

@@ -162,3 +162,95 @@ def test_shall_i_show_you(skill, monkeypatch):
     skill._asked = "u-42"
     skill.after_answer({"xray": True})
     assert skill.sent == [("emkay.xray.show", {"id": "u-42"})]
+
+
+# ---- level 2 --------------------------------------------------------------
+
+def pipeline(skill, answers):
+    """An ovos-core that answers intent.service.intent.get: `answers` maps a
+    sentence to the intent it would match (or None)."""
+    asked = []
+
+    def get(m):
+        m = Message.deserialize(m) if isinstance(m, str) else m
+        asked.append(m.data)
+        skill.bus.emit(m.reply("intent.service.intent.reply",
+                               {"intent": answers.get(m.data["utterance"]), "utterance": m.data["utterance"]}))
+    skill.bus.on("intent.service.intent.get", get)
+    return asked
+
+
+def test_guess_what_emkay_does_asks_the_pipeline(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    asked = pipeline(skill, {"wat tim is it": {"intent_service": "ovos-padatious-pipeline-plugin-high",
+                                               "skill_id": "ovos-skill-date-time.openvoiceos", "conf": 0.81}})
+    live = skill.probe_sentence("time_typo")
+    assert live == {"understood": True, "stage": "padatious", "skill": "date time", "pct": 81}
+    assert asked[0]["utterance"] == "wat tim is it" and "converse" in asked[0]["exclude_pipeline"]
+    assert skill.probe_sentence("nonsense") == {"understood": False}
+    # the facit is what the pipeline said, also against what was expected
+    p = skill.engines["predict"].generate("basic", next(s for s in range(200) if skill.engines["predict"]
+                                                        .generate("basic", s).data["sentence"] == "time_typo"))
+    assert p.answer == "yes"
+    r = skill._teacher().renderer
+    assert "Padatious would have understood it, 81 percent sure, and the skill date time" in r.line(
+        "step_" + p.steps[0].key, p.steps[0].data)
+
+
+def test_guess_what_emkay_does_without_a_pipeline(skill, monkeypatch):
+    lang(monkeypatch, "en-US")
+    assert skill.probe_sentence("time_plain") is None        # nobody answers: the expected answer
+    p = skill.engines["predict"].generate("basic", 1)
+    assert p.answer == skill.engines["predict"].BANK[p.data["sentence"]][0]
+    assert p.steps[0].key.startswith("why_predict_")
+
+
+def test_the_lesson_itself_is_not_a_facit(skill, monkeypatch):
+    """An older ovos-core can't leave out converse: the teacher would "understand" everything."""
+    lang(monkeypatch, "en-US")
+    pipeline(skill, {"what time is it": {"intent_service": "ovos-converse-pipeline-plugin",
+                                         "skill_id": skill.skill_id}})
+    assert skill.probe_sentence("time_plain") is None
+
+
+def test_a_danish_lesson_in_guessing_what_emkay_does(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    pipeline(skill, {})
+    skill.progress.add("ida", "g4")
+    skill.answers = ["ja"] * 14
+    from ovos_teacher_core.lesson import Lesson
+    skill.run(Lesson(skill._teacher(), skill.progress.learner(), "predict"))
+    t = text(skill)
+    assert "Forstår Emkay den her sætning" in t and "Jeg har lige spurgt mig selv" in t
+
+
+@pytest.mark.parametrize("eid,said", [("next_word", "tænderne"), ("click", "nej"), ("source_kind", "en reklame"),
+                                      ("passwords", "nej"), ("checking", "ja"), ("learning", "ja"),
+                                      ("footprint", "ja")])
+def test_level_two_in_danish(skill, monkeypatch, eid, said):
+    lang(monkeypatch, "da-DK")
+    skill.progress.add("ida", "g4")
+    skill.answers = [said] * 14
+    from ovos_teacher_core.lesson import Lesson
+    skill.run(Lesson(skill._teacher(), skill.progress.learner(), eid))
+    t = text(skill)
+    assert "{" not in t and skill.progress.tried(skill.progress.learner(), "ai", eid) > 0
+
+
+@pytest.mark.parametrize("said,choices,answer", [
+    ("en reklame", ["ad", "opinion", "news"], "ad"),
+    ("det er en nyhed", ["ad", "opinion", "news"], "news"),
+    ("tænderne", ["car", "teeth", "cloud"], "teeth"),
+])
+def test_level_two_answers_are_heard(skill, monkeypatch, said, choices, answer):
+    lang(monkeypatch, "da-DK")
+    from ovos_teacher_core.engine import Problem
+    p = Problem(question="q", data={}, answer=choices[0], kind="choice", choices=choices)
+    assert skill.parse_answer(said, p, "da-DK") == answer
+
+
+def test_the_track_goes_on_to_level_two(skill):
+    skill.progress.add("ida", "g4")
+    learner = skill.progress.learner()
+    # a 4th grader is past level 1: the track starts at level 2
+    assert skill.track_engine(learner, "privacy") in ("click", "passwords", "footprint")
