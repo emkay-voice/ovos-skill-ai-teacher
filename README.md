@@ -1,7 +1,7 @@
 # <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> AI Teacher
 
-> **Concept** – an idea being tried out: built, but not yet used day to day.
-> It may change a lot, or be dropped. Not in the Emkay store yet.
+> **Alpha** – built and being tried out, not yet used day to day. It may
+> still change a lot.
 
 A patient teacher of artificial intelligence, privacy and checking sources,
 with the assistant itself as the textbook. Children see live how the
