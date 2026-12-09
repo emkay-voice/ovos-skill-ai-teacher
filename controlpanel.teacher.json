@@ -2,8 +2,18 @@
  "controlpanel": 1,
  "id": "ai-teacher",
  "title": "ai.title",
- "group": "everyday",
- "order": 64,
+ "group": "learning",
+ "groups": [
+  {
+   "id": "learning",
+   "title": {
+    "key": "nav.group.learning",
+    "label": "Learning"
+   },
+   "order": 8,
+   "level": "everyday"
+  }
+ ],
  "icon": "controlpanel.svg",
  "bus": "ovos.teacher.ai.",
  "blocks": [
