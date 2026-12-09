@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-ai-teacher"
-version = "0.1.0a8"
+version = "0.1.0a9"
 description = "A patient teacher of artificial intelligence and privacy, with the assistant itself as the textbook: how it hears you, guesses and answers – shown live – and what is private online. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}
