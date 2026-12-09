@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> AI Teacher
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-ai-teacher/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> AI Teacher
 
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
@@ -134,7 +134,7 @@ On any other OpenVoiceOS the lesson starts at once.
 
 ## For teachers and parents
 
-[A guide for teachers and parents](docs/guide/README.md) ([PDF](docs/guide/emkay-ai-teacher-guide.pdf)): how a lesson goes, the x-ray and the live demos on a big screen, a lesson plan per level with discussion questions, every topic with its questions, answers and explanations, the curriculum map and a worksheet per level. Most of it is generated from the teacher itself (`tools/make_guide.py`).
+[A guide for teachers and parents](https://github.com/emkay-voice/ovos-skill-ai-teacher/blob/main/docs/guide/README.md) ([PDF](https://github.com/emkay-voice/ovos-skill-ai-teacher/blob/main/docs/guide/emkay-ai-teacher-guide.pdf)): how a lesson goes, the x-ray and the live demos on a big screen, a lesson plan per level with discussion questions, every topic with its questions, answers and explanations, the curriculum map and a worksheet per level. Most of it is generated from the teacher itself (`tools/make_guide.py`).
 
 ## Settings
 
