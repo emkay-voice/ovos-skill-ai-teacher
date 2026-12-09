@@ -4,8 +4,8 @@
 > still change a lot.
 
 A patient teacher of artificial intelligence, privacy and checking sources,
-with the assistant itself as the textbook. Children see live how the
-assistant hears them, guesses and answers. They learn what is private online
+with the assistant itself as the textbook. You see live how the
+assistant hears you, guesses and answers. You learn what is private online
 and why it pays to check where something comes from before you pass it on.
 Made for [Emkay](https://github.com/emkay-voice/emkay), works on any
 [OpenVoiceOS](https://openvoiceos.org).
@@ -24,7 +24,7 @@ the shared library behind Emkay's teachers, like the
 - "Is everything on the internet true?", "er alt på nettet sandt?"
 - "Teach me about AI", "let's practise the wake word", "let's practise secrets"
 - "Let's practise guessing what Emkay does", "let's practise passwords", "let's practise would you click"
-- "AI quiz" – children take turns, each at their own level
+- "AI quiz" – players take turns, each at their own level
 - "Show me all the AI teacher examples"
 - "It's Sofie's turn"
 - During a lesson: "hint", "say it again", "I don't know", "stop"
@@ -55,7 +55,7 @@ it on the question.
 
 | Track | Topics |
 |---|---|
-| **How AI works** | **guess what Emkay does** (below), how a machine learns from examples, sure isn't the same as right, data comes from people, a language model guesses **the next word** (and the child guesses with it) |
+| **How AI works** | **guess what Emkay does** (below), how a machine learns from examples, sure isn't the same as right, data comes from people, a language model guesses **the next word** (and you guess with it) |
 | **Privacy and life online** | **would you click?** – a message, a link, an app that wants something: yes or no, and why. Good passwords, your digital footprint, free apps, what an app wants access to |
 | **Information and knowledge** | **ad, opinion or news?**, find who said it first, compare with independent sources, screenshots and old stories, who gains from you believing it, checking Emkay's own answer from Wikipedia |
 
@@ -63,7 +63,7 @@ Each question is followed by *why*, which is the actual lesson.
 
 ### Guess what Emkay does
 
-"Does Emkay understand this: *wat tim is it*?" The child guesses – and the
+"Does Emkay understand this: *wat tim is it*?" You guess – and the
 assistant itself is the answer key. The teacher asks the real pipeline what it
 would do with the sentence (ovos-core's `intent.service.intent.get`, which
 matches without running any skill; the lesson's own conversation, stop, common
@@ -94,12 +94,12 @@ teacher says that too: embeddings are good, but not perfect.
 ### Follow the code
 
 From age 13, on an Emkay with x-ray depth 3, the live demo goes one step
-further. The teacher turns on recording and asks the child to ask something.
+further. The teacher turns on recording and asks you to ask something.
 While Emkay answers, it records the chosen skill's own code, line by line (and
 nothing else). Then the teacher tells what happened: *The date time skill
 answered. Its code started in handle_query_time … it took 66 steps through 4 of
 its functions … it answered you in line 745.* After that, the x-ray opens
-**Follow the code**. There the child steps through the recording and watches
+**Follow the code**. There you step through the recording and watches
 the variables change.
 
 ## Level 4 (adults and developers)
@@ -120,7 +120,7 @@ On an assistant with an **x-ray** – Emkay shows how it understood a sentence,
 step by step (`emkay.xray.*`, [docs/xray.md](https://github.com/emkay-voice/emkay/blob/main/docs/xray.md)) –
 "how does Emkay hear me?" starts with the real thing:
 
-1. The teacher explains the four steps, opens the x-ray and asks the child to
+1. The teacher explains the four steps, opens the x-ray and asks you to
    say something ("what time is it?").
 2. The sentence goes through the assistant's real pipeline, not through the
    teacher. When the x-ray has it, the teacher talks about it: *I heard "what
@@ -158,7 +158,7 @@ into `locale/` and checks that every language has the same files and the same
 **Education**
 
 ## Tags
-#education #ai #privacy #online-safety #teacher #kids
+#education #ai #privacy #online-safety #teacher #family
 
 ## License
 
