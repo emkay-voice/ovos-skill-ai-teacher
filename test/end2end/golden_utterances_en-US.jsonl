@@ -1,0 +1,21 @@
+{"utterance": "show me all the ai teacher examples", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "show me all the ai examples", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "run a demo of the ai teacher", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "teach me about artificial intelligence", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "teach me about ai", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "teach me about a i", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "give me some ai questions", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "give me questions about ai", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "give me some questions about privacy", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "ai quiz", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
+{"utterance": "privacy quiz", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
+{"utterance": "fake news quiz", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
+{"utterance": "how does emkay hear me", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_ai.intent", "machine_generated": true}
+{"utterance": "how does it hear me", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_ai.intent", "machine_generated": true}
+{"utterance": "how do you hear me", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_ai.intent", "machine_generated": true}
+{"utterance": "what is private", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_privacy.intent", "machine_generated": true}
+{"utterance": "teach me about privacy", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_privacy.intent", "machine_generated": true}
+{"utterance": "what can i share online", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_privacy.intent", "machine_generated": true}
+{"utterance": "is everything on the internet true", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_sources.intent", "machine_generated": true}
+{"utterance": "teach me to check sources", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_sources.intent", "machine_generated": true}
+{"utterance": "teach me about checking sources", "lang": "en-US", "skill_id": "ovos-skill-ai-teacher.emkay-voice", "intent_label": "track_sources.intent", "machine_generated": true}
