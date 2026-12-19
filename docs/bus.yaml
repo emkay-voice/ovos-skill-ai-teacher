@@ -1,0 +1,40 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  emkay.xray.hide:
+    when: closes Emkay's x-ray view after a demonstration
+  emkay.xray.meaning:
+    when: how alike the assistant's own embeddings find each option to the target sentence, in percent (Emkay's
+      m2v, emkay.xray.meaning)
+    data: '{lang, others, sentence}'
+  emkay.xray.ping:
+    when: 'how deep this assistant''s x-ray goes (Emkay: 1 the steps, 2 the code, 3 following the code), 0 without
+      one – nobody answers on other OVOS'
+  emkay.xray.record:
+    when: 'for the older ones: follow the code'
+    data: '{on}'
+  emkay.xray.show:
+    when: explain the four steps, open the x-ray and ask the child to say something
+    data: '{follow, id}'
+  emkay.xray.trace:
+    when: 'the child''s sentence was answered and recorded: what the skill''s code did'
+    data: '{id}'
+  intent.service.intent.get:
+    when: asks OVOS which skill would take a sentence, without running it – for "which skill would answer?"
+    data: '{exclude_pipeline, lang, utterance}'
+  ovos.local_only.status:
+    when: is the device local only right now?
+listens:
+  emkay.xray.meaning.response:
+    does: the answer to emkay.xray.meaning, which it asked
+  emkay.xray.ping.response:
+    does: the answer to emkay.xray.ping, which it asked
+  emkay.xray.trace.response:
+    does: the answer to emkay.xray.trace, which it asked
+  emkay.xray.turn:
+    does: follows Emkay's x-ray of each sentence, to explain it during a demonstration
+  intent.service.intent.reply:
+    does: 'the answer: which skill would take the sentence'
+  ovos.local_only.status.response:
+    does: the answer to ovos.local_only.status, which it asked
