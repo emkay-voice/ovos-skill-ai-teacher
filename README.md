@@ -87,7 +87,7 @@ show the code that answered a sentence – the practical goal at the end of leve
 
 On Emkay, "which sentence means the same?" is measured live: after the answer
 the teacher asks Emkay's own m2v how alike it finds the three
-(`emkay.xray.meaning`) – *I just measured it with my own m2v: A is 84 percent
+(`ovos.xray.meaning`) – *I just measured it with my own m2v: A is 84 percent
 alike …* – and when the model picks another one than the meaning says, the
 teacher says that too: embeddings are good, but not perfect.
 
@@ -117,7 +117,7 @@ grade 10 until it has a step for adults
 ## The live demo
 
 On an assistant with an **x-ray** – Emkay shows how it understood a sentence,
-step by step (`emkay.xray.*`, [docs/xray.md](https://github.com/emkay-voice/emkay/blob/main/docs/xray.md)) –
+step by step ([ovos-xray](https://github.com/emkay-voice/ovos-xray), `ovos.xray.*`) –
 "how does Emkay hear me?" starts with the real thing:
 
 1. The teacher explains the four steps, opens the x-ray and asks you to

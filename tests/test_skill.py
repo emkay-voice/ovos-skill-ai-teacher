@@ -25,7 +25,7 @@ def skill(tmp_path):
     s.ask_yesno = lambda prompt, *a, **k: (s.said.append(prompt), s.answers.pop(0) if s.answers else None)[1]
     s.wait_for_answer = lambda: s.answers.pop(0) if s.answers else None
     s.gui = None
-    for t in ("emkay.xray.show", "emkay.xray.hide"):
+    for t in ("ovos.xray.show", "ovos.xray.hide"):
         bus.on(t, lambda m, t=t: s.sent.append((t, (Message.deserialize(m) if isinstance(m, str) else m).data)))
     yield s
     s.shutdown()
@@ -36,11 +36,11 @@ def lang(monkeypatch, value):
 
 
 def xray(skill):
-    """An assistant with an x-ray (Emkay): emkay.xray.ping is answered."""
+    """An assistant with an x-ray (Emkay): ovos.xray.ping is answered."""
     def pong(m):
         m = Message.deserialize(m) if isinstance(m, str) else m
-        skill.bus.emit(m.response({"available": True, "depth": 1}))
-    skill.bus.on("emkay.xray.ping", pong)
+        skill.bus.emit(m.response({"available": True, "depth": 1, "screen": True}))
+    skill.bus.on("ovos.xray.ping", pong)
 
 
 def text(skill):
@@ -90,12 +90,12 @@ def test_the_live_demo(skill, monkeypatch):
     xray(skill)
     skill.progress.add("sam", "k")
     skill.handle_track(Message("x", {}), "ai")
-    assert skill.sent[0][0] == "emkay.xray.show"
+    assert skill.sent[0][0] == "ovos.xray.show"
     assert skill._demo["round"] == 1 and "Say something" in text(skill)
     since = skill._demo["since"]
 
     def child_said(heard, winner, stages=()):
-        skill.bus.emit(Message("emkay.xray.turn", {
+        skill.bus.emit(Message("ovos.xray.turn", {
             "id": heard, "final": True, "t0": since + 1000, "heard": {"text": heard}, "stages": list(stages),
             "winner": winner, "network": [], "voice": {"place": "device"}}))
 
@@ -110,7 +110,7 @@ def test_the_live_demo(skill, monkeypatch):
     t = text(skill)
     assert "Padatious guessed alerts – but was only 83 percent sure" in t
     assert "Now it's your turn" in t
-    assert skill._demo is None and skill.sent[-1][0] == "emkay.xray.hide"
+    assert skill._demo is None and skill.sent[-1][0] == "ovos.xray.hide"
     assert skill.progress.tried(skill.progress.learner(), "ai", "steps") > 0
 
 
@@ -120,7 +120,7 @@ def test_the_demo_ignores_its_own_sentence(skill, monkeypatch):
     skill.progress.add("sam", "k")
     skill.handle_track(Message("x", {}), "ai")
     since = skill._demo["since"]
-    skill.bus.emit(Message("emkay.xray.turn", {"id": "a", "final": True, "t0": since + 1, "about_xray": True,
+    skill.bus.emit(Message("ovos.xray.turn", {"id": "a", "final": True, "t0": since + 1, "about_xray": True,
                                                "heard": {"text": "how does emkay hear me"}, "stages": []}))
     assert skill._demo["round"] == 1
 
@@ -162,7 +162,7 @@ def test_shall_i_show_you(skill, monkeypatch):
     lang(monkeypatch, "en-US")
     skill._asked = "u-42"
     skill.after_answer({"xray": True})
-    assert skill.sent == [("emkay.xray.show", {"id": "u-42"})]
+    assert skill.sent == [("ovos.xray.show", {"id": "u-42"})]
 
 
 # ---- level 2 --------------------------------------------------------------
@@ -275,7 +275,7 @@ def xray3(skill, trace=TRACE):
 
     def pong(m):
         m = Message.deserialize(m) if isinstance(m, str) else m
-        skill.bus.emit(m.response({"available": True, "depth": 3}))
+        skill.bus.emit(m.response({"available": True, "depth": 3, "screen": True}))
 
     def record(m):
         m = Message.deserialize(m) if isinstance(m, str) else m
@@ -284,9 +284,9 @@ def xray3(skill, trace=TRACE):
     def give(m):
         m = Message.deserialize(m) if isinstance(m, str) else m
         skill.bus.emit(m.response(trace))
-    skill.bus.on("emkay.xray.ping", pong)
-    skill.bus.on("emkay.xray.record", record)
-    skill.bus.on("emkay.xray.trace", give)
+    skill.bus.on("ovos.xray.ping", pong)
+    skill.bus.on("ovos.xray.record", record)
+    skill.bus.on("ovos.xray.trace", give)
     return recorded
 
 
@@ -311,12 +311,12 @@ def test_the_older_ones_follow_the_code(skill, monkeypatch):
     turn = {"id": "u7", "t0": skill._demo["since"] + 1, "final": True, "recorded": True,
             "heard": {"text": "what time is it"},
             "winner": {"skill_id": "ovos-skill-date-time.openvoiceos", "plugin": "ovos-padatious-pipeline-plugin"}}
-    skill.handle_xray_turn(Message("emkay.xray.turn", turn))
+    skill.handle_xray_turn(Message("ovos.xray.turn", turn))
     t = text(skill)
     assert "Its code started in the function handle_query_time" in t
     assert "It answered you in line 745" in t and "_resolve_location worked out 'Copenhagen'" in t
     assert recorded == [True, False]                       # recording off again
-    assert ("emkay.xray.show", {"id": "u7", "follow": True}) in skill.sent
+    assert ("ovos.xray.show", {"id": "u7", "follow": True}) in skill.sent
     assert skill._demo is None
 
 
@@ -353,7 +353,7 @@ def test_which_one_means_the_same(skill, monkeypatch):
 
 
 def m2v(skill, scores):
-    """Emkay's x-ray answering emkay.xray.meaning: `scores` maps a sentence to its cosine."""
+    """Emkay's x-ray answering ovos.xray.meaning: `scores` maps a sentence to its cosine."""
     asked = []
 
     def meaning(m):
@@ -361,7 +361,7 @@ def m2v(skill, scores):
         asked.append(m.data)
         skill.bus.emit(m.response({"available": True, "others": [
             {"sentence": o, "score": scores.get(o, 0.1)} for o in m.data["others"]]}))
-    skill.bus.on("emkay.xray.meaning", meaning)
+    skill.bus.on("ovos.xray.meaning", meaning)
     return asked
 
 

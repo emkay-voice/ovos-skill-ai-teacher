@@ -7,12 +7,12 @@ and learners. This skill brings the subject: the engines, the words, and two
 things only an assistant can do about itself:
 
 * **Following the code** (from 7th grade, on an x-ray of depth 3): the
-  teacher turns recording on (``emkay.xray.record``), the child asks
+  teacher turns recording on (``ovos.xray.record``), the child asks
   something, and the teacher talks about what the skill's own code did –
   where it started, how many steps, where it answered – then opens the
-  recording in the x-ray's player (``emkay.xray.show`` with ``follow``).
+  recording in the x-ray's player (``ovos.xray.show`` with ``follow``).
 * **The live demo** ("how does Emkay hear me?"): on an assistant with an
-  x-ray (Emkay, ``emkay.xray.*``) the teacher opens it, asks the child to say
+  x-ray on a screen (Emkay, ovos-xray's ``ovos.xray.*``) the teacher opens it, asks the child to say
   something – then something that makes no sense – and talks about what the
   x-ray saw: what was heard, which stage understood it and how sure it was,
   the best guess, what left the house. The child's sentences go through the
@@ -35,13 +35,13 @@ from ovos_utils.process_utils import RuntimeRequirements
 from . import about, demo
 from .engines import TRACKS, all_engines
 
-XRAY_PING = "emkay.xray.ping"
-XRAY_SHOW = "emkay.xray.show"
-XRAY_HIDE = "emkay.xray.hide"
-XRAY_TURN = "emkay.xray.turn"
-XRAY_RECORD = "emkay.xray.record"
-XRAY_TRACE = "emkay.xray.trace"
-XRAY_MEANING = "emkay.xray.meaning"
+XRAY_PING = "ovos.xray.ping"
+XRAY_SHOW = "ovos.xray.show"
+XRAY_HIDE = "ovos.xray.hide"
+XRAY_TURN = "ovos.xray.turn"
+XRAY_RECORD = "ovos.xray.record"
+XRAY_TRACE = "ovos.xray.trace"
+XRAY_MEANING = "ovos.xray.meaning"
 #: from this grade on, "how does Emkay hear me?" follows the code (the x-ray's depth 3)
 FOLLOW_FROM = "g7"
 #: values said by name: <field> -> name_<field>_<value>.dialog
@@ -182,11 +182,12 @@ class AITeacherSkill(TeacherSkill):
 
     # ---- the live demo -------------------------------------------------------
     def xray_depth(self, message=None) -> int:
-        """How deep this assistant's x-ray goes (Emkay: 1 the steps, 2 the code,
-        3 following the code), 0 without one – nobody answers on other OVOS."""
+        """How deep this assistant's x-ray goes (ovos-xray: 1 the steps, 2 the
+        code, 3 following the code), 0 without one shown on a screen – nobody
+        answers without ovos-xray, and without a screen there is nothing to see."""
         ping = message.forward(XRAY_PING) if message is not None else Message(XRAY_PING)
         reply = self.bus.wait_for_response(ping, XRAY_PING + ".response", timeout=1)
-        if not (reply and reply.data.get("available")):
+        if not (reply and reply.data.get("available") and reply.data.get("screen")):
             return 0
         return int(reply.data.get("depth") or 1)
 
@@ -196,7 +197,7 @@ class AITeacherSkill(TeacherSkill):
     def start_demo(self, message, learner, eid):
         """Explain the four steps, open the x-ray and ask the child to say
         something. The sentence goes through the real pipeline; the x-ray's
-        account of it comes back as emkay.xray.turn (handle_xray_turn)."""
+        account of it comes back as ovos.xray.turn (handle_xray_turn)."""
         self._say("demo_intro")
         self.bus.emit(message.forward(XRAY_SHOW))
         self._demo = {"round": 1, "since": time.time() * 1000, "learner": learner, "engine": eid, "seen": set()}
@@ -204,7 +205,7 @@ class AITeacherSkill(TeacherSkill):
         self.say(self._teacher().renderer.line("demo_ask"), expect_response=True)
 
     def start_code_demo(self, message, learner, eid):
-        """For the older ones: follow the code. Recording on (emkay.xray.record),
+        """For the older ones: follow the code. Recording on (ovos.xray.record),
         the child asks something, and the teacher talks about the skill's own
         lines – then opens the recording in the x-ray's player."""
         self._say("code_intro")
@@ -289,7 +290,7 @@ class AITeacherSkill(TeacherSkill):
 
     def measure_meaning(self, target, options):
         """How alike the assistant's own embeddings find each option to the
-        target sentence, in percent (Emkay's m2v, emkay.xray.meaning). None
+        target sentence, in percent (Emkay's m2v, ovos.xray.meaning). None
         when nobody answers: then the lesson goes on without the measurement."""
         key = (self.lang, target, tuple(options))
         kept = self._probed.get(key)
