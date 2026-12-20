@@ -177,7 +177,7 @@ class Similar(Engine):
     levels = []
     #: set by the skill: (target id, [option ids]) -> how alike the
     #: assistant's own embeddings find each option, in percent, or None when
-    #: there is nobody to ask (Emkay's x-ray, emkay.xray.meaning)
+    #: there is nobody to ask (Emkay's x-ray, ovos.xray.meaning)
     measure: Optional[Callable[[str, list], Optional[list]]] = None
 
     def make(self, params, rng):

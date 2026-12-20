@@ -1,6 +1,5 @@
 """The live demo: the teacher talks about a sentence the child just said, from
-the x-ray's own account of it (``emkay.xray.turn``, emkay-voice/emkay
-docs/xray.md) – what was heard, which stage understood it and how sure it
+the x-ray's own account of it (``ovos.xray.turn``, emkay-voice/ovos-xray) – what was heard, which stage understood it and how sure it
 was, the best guess when nothing was sure enough, what left the house and
 where the voice was made.
 
@@ -104,7 +103,7 @@ def _short(fn: str) -> str:
 
 def trace_comment(trace: Optional[dict]) -> List[Tuple[str, dict]]:
     """What the teacher says about a recording of the skill's own code
-    (emkay.xray.trace, emkay-voice/emkay docs/xray.md): where it started, how
+    (ovos.xray.trace, emkay-voice/ovos-xray): where it started, how
     many steps and functions, where it answered, a value it worked out."""
     steps = (trace or {}).get("steps") or []
     if not steps:
