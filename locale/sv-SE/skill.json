@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "AI-lärare",
- "description": "En tålmodig lärare i artificiell intelligens, integritet och källkritik, med assistenten själv som lärobok: se live hur den hör dig och gissar, vad som är privat på nätet och om något är sant.",
+ "description": "En tålmodig lärare i artificiell intelligens, integritet och källkritik, med assistenten själv som lärobok: se live hur den hör dig och gissar, vad som är privat på nätet och om något är sant. Texterna är ännu inte granskade av fackfolk.",
  "examples": [
   "Lär mig om artificiell intelligens.",
   "Kan du lära mig språkmodeller?",

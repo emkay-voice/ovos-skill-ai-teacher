@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "KI-lærer",
- "description": "En tålmodig lærer i kunstig intelligens, personvern og kildekritikk, med assistenten selv som lærebok: se live hvordan den hører deg og gjetter, hva som er privat på nettet, og om noe er sant.",
+ "description": "En tålmodig lærer i kunstig intelligens, personvern og kildekritikk, med assistenten selv som lærebok: se live hvordan den hører deg og gjetter, hva som er privat på nettet, og om noe er sant. Tekstene er ennå ikke gjennomgått av fagfolk.",
  "examples": [
   "Lær meg om kunstig intelligens.",
   "Kan du lære meg språkmodeller?",

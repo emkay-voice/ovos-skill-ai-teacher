@@ -202,7 +202,7 @@ STATEMENTS = {
     "Oui. Emkay devine et trouve des réponses sur internet – et les deux peuvent être faux. Même une réponse d'Emkay, tu peux la vérifier."),
 }
 SKILL = {"name": "Professeur d'IA",
-         "description": "Un professeur patient d'intelligence artificielle, de vie privée et d'esprit critique face aux sources, avec l'assistant lui-même comme manuel : vois en direct comment il t'entend et devine, ce qui est privé en ligne, et si quelque chose est vrai.",
+         "description": "Un professeur patient d'intelligence artificielle, de vie privée et d'esprit critique face aux sources, avec l'assistant lui-même comme manuel : vois en direct comment il t'entend et devine, ce qui est privé en ligne, et si quelque chose est vrai. Les textes n'ont pas encore été relus par des professionnels.",
          "examples": ["Comment Emkay m'entend ?", "Qu'est-ce qui est privé ?", "Est-ce que tout est vrai sur internet ?",
                       "Est-ce que tu écoutes toujours ?", "Tu envoies ce que je dis à quelqu'un ?", "Quiz d'IA"]}
 PANEL = {"ai.title": "Professeur d'IA",

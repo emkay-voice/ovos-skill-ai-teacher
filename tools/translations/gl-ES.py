@@ -202,7 +202,7 @@ STATEMENTS = {
     "Si. Emkay adiviña e busca respostas en internet – e as dúas cousas poden fallar. Tamén podes comprobar unha resposta de Emkay."),
 }
 SKILL = {"name": "Profesor de IA",
-         "description": "Un profesor paciente de intelixencia artificial, privacidade e espírito crítico coas fontes, co propio asistente como libro de texto: mira en directo como te oe e adiviña, que é privado en internet e se algo é verdade.",
+         "description": "Un profesor paciente de intelixencia artificial, privacidade e espírito crítico coas fontes, co propio asistente como libro de texto: mira en directo como te oe e adiviña, que é privado en internet e se algo é verdade. Os textos aínda non os revisaron profesionais.",
          "examples": ["Como me oe Emkay?", "Que é privado?", "É verdade todo o que hai en internet?",
                       "Escoitas sempre?", "Envíaslle a alguén o que digo?", "Cuestionario de IA"]}
 PANEL = {"ai.title": "Profesor de IA",

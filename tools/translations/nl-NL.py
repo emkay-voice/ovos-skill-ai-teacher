@@ -202,7 +202,7 @@ STATEMENTS = {
     "Ja. Emkay raadt en vindt antwoorden op internet – en allebei kan fout zijn. Ook een antwoord van Emkay kun je controleren."),
 }
 SKILL = {"name": "AI-leraar",
-         "description": "Een geduldige leraar in kunstmatige intelligentie, privacy en bronnenkritiek, met de assistent zelf als lesboek: zie live hoe hij je hoort en raadt, wat privé is online, en of iets waar is.",
+         "description": "Een geduldige leraar in kunstmatige intelligentie, privacy en bronnenkritiek, met de assistent zelf als lesboek: zie live hoe hij je hoort en raadt, wat privé is online, en of iets waar is. De teksten zijn nog niet nagekeken door vakmensen.",
          "examples": ["Hoe hoort Emkay mij?", "Wat is privé?", "Is alles op internet waar?", "Luister je altijd?",
                       "Stuur je wat ik zeg naar iemand?", "AI quiz"]}
 PANEL = {"ai.title": "AI-leraar",

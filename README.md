@@ -3,6 +3,9 @@
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
 
+> **Not reviewed by professionals** – none of the texts have been read through
+> by teachers or other professionals yet. Corrections are very welcome as an issue.
+
 A patient teacher of artificial intelligence, privacy and checking sources,
 with the assistant itself as the textbook. You see live how the
 assistant hears you, guesses and answers. You learn what is private online

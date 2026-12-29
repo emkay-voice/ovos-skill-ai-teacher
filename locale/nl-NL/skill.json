@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "AI-leraar",
- "description": "Een geduldige leraar in kunstmatige intelligentie, privacy en bronnenkritiek, met de assistent zelf als lesboek: zie live hoe hij je hoort en raadt, wat privé is online, en of iets waar is.",
+ "description": "Een geduldige leraar in kunstmatige intelligentie, privacy en bronnenkritiek, met de assistent zelf als lesboek: zie live hoe hij je hoort en raadt, wat privé is online, en of iets waar is. De teksten zijn nog niet nagekeken door vakmensen.",
  "examples": [
   "Leer me over kunstmatige intelligentie.",
   "Kun je me taalmodellen leren?",

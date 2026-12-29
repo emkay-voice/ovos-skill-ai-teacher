@@ -202,7 +202,7 @@ STATEMENTS = {
     "Ja. Emkay gissar och hittar svar på nätet – och båda kan vara fel. Också ett svar från Emkay kan du kolla."),
 }
 SKILL = {"name": "AI-lärare",
-         "description": "En tålmodig lärare i artificiell intelligens, integritet och källkritik, med assistenten själv som lärobok: se live hur den hör dig och gissar, vad som är privat på nätet och om något är sant.",
+         "description": "En tålmodig lärare i artificiell intelligens, integritet och källkritik, med assistenten själv som lärobok: se live hur den hör dig och gissar, vad som är privat på nätet och om något är sant. Texterna är ännu inte granskade av fackfolk.",
          "examples": ["Hur hör Emkay mig?", "Vad är privat?", "Är allt på nätet sant?", "Lyssnar du alltid?",
                       "Skickar du det jag säger till någon?", "AI quiz"]}
 PANEL = {"ai.title": "AI-lärare",

@@ -202,7 +202,7 @@ STATEMENTS = {
     "Ja. Emkay gjetter og finner svar på nettet – og begge deler kan være feil. Også et svar fra Emkay kan du sjekke."),
 }
 SKILL = {"name": "KI-lærer",
-         "description": "En tålmodig lærer i kunstig intelligens, personvern og kildekritikk, med assistenten selv som lærebok: se live hvordan den hører deg og gjetter, hva som er privat på nettet, og om noe er sant.",
+         "description": "En tålmodig lærer i kunstig intelligens, personvern og kildekritikk, med assistenten selv som lærebok: se live hvordan den hører deg og gjetter, hva som er privat på nettet, og om noe er sant. Tekstene er ennå ikke gjennomgått av fagfolk.",
          "examples": ["Hvordan hører Emkay meg?", "Hva er privat?", "Er alt på nettet sant?", "Lytter du alltid?",
                       "Sender du det jeg sier til noen?", "KI quiz"]}
 PANEL = {"ai.title": "KI-lærer",

@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "AI Teacher",
- "description": "A patient teacher of artificial intelligence, privacy and checking sources, with the assistant itself as the textbook: see live how it hears you and guesses, what is private online, and whether something is true.",
+ "description": "A patient teacher of artificial intelligence, privacy and checking sources, with the assistant itself as the textbook: see live how it hears you and guesses, what is private online, and whether something is true. The texts have not been reviewed by professionals yet.",
  "examples": [
   "Teach me about artificial intelligence.",
   "Can you teach me language models?",
