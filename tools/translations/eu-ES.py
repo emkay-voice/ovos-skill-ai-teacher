@@ -202,7 +202,7 @@ STATEMENTS = {
     "Bai. Emkayk asmatu egiten du eta interneten bilatzen ditu erantzunak – eta bi gauzek huts egin dezakete. Emkayren erantzun bat ere egiazta dezakezu."),
 }
 SKILL = {"name": "IA irakaslea",
-         "description": "Adimen artifiziala, pribatutasuna eta iturrien aurrean jarrera kritikoa irakasten dituen irakasle pazientea, laguntzailea bera testuliburu gisa: ikusi zuzenean nola entzuten zaituen eta asmatzen duen, zer den pribatua interneten eta zerbait egia den.",
+         "description": "Adimen artifiziala, pribatutasuna eta iturrien aurrean jarrera kritikoa irakasten dituen irakasle pazientea, laguntzailea bera testuliburu gisa: ikusi zuzenean nola entzuten zaituen eta asmatzen duen, zer den pribatua interneten eta zerbait egia den. Testuak oraindik ez dituzte profesionalek berrikusi.",
          "examples": ["Nola entzuten nau Emkayk?", "Zer da pribatua?", "Dena da egia interneten?",
                       "Beti entzuten duzu?", "Norbaiti bidaltzen diozu esaten dudana?", "IA galdetegia"]}
 PANEL = {"ai.title": "IA irakaslea",

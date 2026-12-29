@@ -203,7 +203,7 @@ STATEMENTS = {
     "Ja. Emkay rät und findet Antworten im Internet – und beides kann falsch sein. Auch eine Antwort von Emkay kannst du prüfen."),
 }
 SKILL = {"name": "KI-Lehrer",
-         "description": "Ein geduldiger Lehrer für künstliche Intelligenz, Privatsphäre und das Prüfen von Quellen, mit dem Assistenten selbst als Lehrbuch: sieh live, wie er dich hört und rät, was im Internet privat ist und ob etwas wahr ist.",
+         "description": "Ein geduldiger Lehrer für künstliche Intelligenz, Privatsphäre und das Prüfen von Quellen, mit dem Assistenten selbst als Lehrbuch: sieh live, wie er dich hört und rät, was im Internet privat ist und ob etwas wahr ist. Die Texte sind noch nicht von Fachleuten geprüft.",
          "examples": ["Wie hört Emkay mich?", "Was ist privat?", "Ist alles im Internet wahr?", "Hörst du immer zu?",
                       "Schickst du, was ich sage, an jemanden?", "KI Quiz"]}
 PANEL = {"ai.title": "KI-Lehrer",

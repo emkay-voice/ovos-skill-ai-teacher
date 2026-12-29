@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "KI-Lehrer",
- "description": "Ein geduldiger Lehrer für künstliche Intelligenz, Privatsphäre und das Prüfen von Quellen, mit dem Assistenten selbst als Lehrbuch: sieh live, wie er dich hört und rät, was im Internet privat ist und ob etwas wahr ist.",
+ "description": "Ein geduldiger Lehrer für künstliche Intelligenz, Privatsphäre und das Prüfen von Quellen, mit dem Assistenten selbst als Lehrbuch: sieh live, wie er dich hört und rät, was im Internet privat ist und ob etwas wahr ist. Die Texte sind noch nicht von Fachleuten geprüft.",
  "examples": [
   "Bring mir künstliche Intelligenz bei.",
   "Kannst du mir Sprachmodelle beibringen?",

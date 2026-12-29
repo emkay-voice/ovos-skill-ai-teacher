@@ -202,7 +202,7 @@ STATEMENTS = {
     "Sì. Emkay indovina e cerca risposte su internet – ed entrambe le cose possono essere sbagliate. Anche una risposta di Emkay si può controllare."),
 }
 SKILL = {"name": "Maestro di IA",
-         "description": "Un maestro paziente di intelligenza artificiale, privacy e senso critico verso le fonti, con l'assistente stesso come libro di testo: guarda dal vivo come ti sente e indovina, cosa è privato online e se una cosa è vera.",
+         "description": "Un maestro paziente di intelligenza artificiale, privacy e senso critico verso le fonti, con l'assistente stesso come libro di testo: guarda dal vivo come ti sente e indovina, cosa è privato online e se una cosa è vera. I testi non sono ancora stati rivisti da professionisti.",
          "examples": ["Come mi sente Emkay?", "Cosa è privato?", "È tutto vero su internet?",
                       "Ascolti sempre?", "Mandi a qualcuno quello che dico?", "Quiz sull'IA"]}
 PANEL = {"ai.title": "Maestro di IA",

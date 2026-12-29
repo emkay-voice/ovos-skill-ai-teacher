@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Professor de IA",
- "description": "Um professor paciente de inteligência artificial, privacidade e checagem de fontes, com o próprio assistente como livro: veja ao vivo como ele ouve você e adivinha, o que é privado na internet e se uma coisa é verdade.",
+ "description": "Um professor paciente de inteligência artificial, privacidade e checagem de fontes, com o próprio assistente como livro: veja ao vivo como ele ouve você e adivinha, o que é privado na internet e se uma coisa é verdade. Os textos ainda não foram revisados por profissionais.",
  "examples": [
   "Me ensina sobre inteligência artificial.",
   "Você pode me ensinar modelos de linguagem?",
